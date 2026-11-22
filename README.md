@@ -5,6 +5,7 @@
 
 - **앱 주소**: https://leeyoungui.github.io/onna-live/
 - **기본 수업 방**: `bongmyeong-1119` (봉명중 3학년 AI 캐릭터 수업, 2026-11-19)
+- **경남대 로컬크리에이터과 방**: https://leeyoungui.github.io/onna-live/?room=kyungnam-1123 (2026-11-23 사진 프롬프트 실습 · QR: `qr_kyungnam-1123.png`)
 - **손그림 3D 아이스브레이킹 방**: https://leeyoungui.github.io/onna-live/?room=ai-character (QR: `qr_ai-character.png`)
 - 다른 수업은 주소 뒤에 `?room=방이름`만 붙이면 됩니다. 예) `?room=gwandong-microbit`
 
@@ -17,6 +18,16 @@
 | 2교시 · 프롬프트 교실 | ONNA AI 캐릭터 교실 / ONNA 프롬프트 메이커 / Google Gemini / 캔바(Canva Edu) 학급 초대 링크 + 5대 비주얼 속성 요약 |
 | 3교시 · 굿즈 자랑 & 투표 | 작품 사진 업로드(자동 압축) + 한 줄 설명, 실시간 갤러리(최신순/인기순), ❤️ 좋아요 투표, 한 줄 소감 |
 | 3교시 · **🏛️ 3D 전시관** | 3교시 상단 `📋 목록으로 보기` / `🏛️ 3D 전시관 입장` 전환. 업로드한 작품이 즉시 3D 전시실 액자에 걸리고, 아바타로 걸어 다니며 감상·하트·칭찬 댓글·포토존 촬영 |
+
+## 방 프리셋 (특정 방에만 적용되는 맞춤 설정)
+
+`index.src.html` 의 `ROOM_PRESETS` 한 곳에서 관리합니다. 여기에 없는 방(기본 방·기존 수업 방)은 지금까지와 똑같이 동작합니다.
+
+| 방 | 설정 |
+|---|---|
+| `kyungnam-1123` | ① 번호 없이 **이름·닉네임만으로 입장**(성인/대학생) — 번호 칸 숨김, `num`은 빈 값이라 채팅·작품 카드·전시관 명패에 `번`이 붙지 않음 ② 2교시는 **ONNA 프롬프트 메이커 1개만** (제목 `오늘 쓸 도구`) ③ 3D 전시관이 **20명 규모**(액자 20개, 전시실 23×17×5m) ④ 기본 전시관 제목 `경남대 로컬크리에이터과 괌 사진전` / `2026.11.23 · AI 이미지 프롬프트 실습` ⑤ 3교시 문구를 `작품 자랑·투표`로 |
+
+> 20명 전시관은 가벽 앞면 6 · 가벽 뒷면 4 · 좌우 벽 6 · 안쪽 벽 4 = 액자 20개이고, 포토존 모자이크도 5×4=20칸으로 맞춰집니다.
 
 ## 교사 모드
 
@@ -128,3 +139,14 @@
 | `onna-live-35-stage-zoom-2026-11-21.png` | `+` 키로 확대 |
 | `onna-live-36-teacher-sketch-clear-2026-11-21.png` | 교사 패널의 손그림 전체 지우기 |
 | `onna-live-37-bongmyeong-hall-2026-11-21.png` | 기존 방(13점) 3D 전시관 정상 동작(회귀 확인) |
+| `onna-live-38-kyungnam-entry-no-number-2026-11-22.png` | 경남대 방 입장 화면 — 번호 칸 없이 이름/닉네임만 |
+| `onna-live-39-kyungnam-tab1-chat-no-number-2026-11-22.png` | 1교시 실시간 톡 — 이름만 표시(`번` 없음) |
+| `onna-live-40-kyungnam-tab2-promptmaker-only-2026-11-22.png` | 2교시 — ONNA 프롬프트 메이커 1개만 |
+| `onna-live-41-kyungnam-hall-first-entry-2026-11-22.png` | 경남대 방 3D 전시관 첫 입장(기본 제목) |
+| `onna-live-42-kyungnam-hall-20frames-2026-11-22.png` | 20개 작품으로 채운 20칸 전시관 |
+| `onna-live-43-kyungnam-hall-20frames-entrance-2026-11-22.png` | 입구에서 본 20칸 전시관 |
+| `onna-live-44-kyungnam-hall-photozone-20frames-2026-11-22.png` | 포토존(모자이크 5×4=20칸)과 포토존 찰칵 |
+| `onna-live-45-bongmyeong-regression-chat-2026-11-22.png` | 기존 방 1교시 33건·`번` 표기 그대로(회귀 확인) |
+| `onna-live-46-bongmyeong-hall-32frames-2026-11-22.png` | 기존 방 3D 전시관 액자 32개·작품 13점 그대로(회귀 확인) |
+| `onna-live-47-kyungnam-tab3-list-20works-2026-11-22.png` | 3교시 목록 — 작품 20점, 이름만 표시 |
+| `onna-live-48-kyungnam-room-empty-final-2026-11-22.png` | 테스트 데이터 정리 후 빈 방 상태 |

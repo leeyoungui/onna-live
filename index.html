@@ -418,15 +418,15 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
   <div class="inner">
     <div class="logo2">ON</div>
     <h1>온나 라이브 교실</h1>
-    <p class="lead">번호와 이름만 쓰면 바로 들어갑니다.<br>로그인 없이 3초 입장!</p>
+    <p class="lead" id="entryLead">번호와 이름만 쓰면 바로 들어갑니다.<br>로그인 없이 3초 입장!</p>
     <div class="entry-card">
       <div class="roomline"><span>수업 방</span><span id="entryRoom">bongmyeong-1119</span></div>
-      <div class="two">
-        <div>
+      <div class="two" id="entryTwo">
+        <div id="numField">
           <label for="inNum">번호</label>
           <input id="inNum" inputmode="numeric" maxlength="2" placeholder="7">
         </div>
-        <div>
+        <div id="nameField">
           <label for="inName">이름 또는 닉네임</label>
           <input id="inName" maxlength="12" placeholder="홍길동">
         </div>
@@ -494,18 +494,18 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
   <section class="tabpage" id="page2">
     <div class="card">
       <div class="card-t" style="margin-bottom:4px"><span class="ico">🎨</span><span id="toolsTitle">오늘 쓸 도구 3가지</span></div>
-      <p class="sub" style="margin:2px 0 12px">순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.</p>
-      <a class="linkcard" href="https://onna-character-classroom-2026.musiclove202.chatgpt.site" target="_blank" rel="noopener">
+      <p class="sub" id="toolsSub" style="margin:2px 0 12px">순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.</p>
+      <a class="linkcard" id="cardChar" href="https://onna-character-classroom-2026.musiclove202.chatgpt.site" target="_blank" rel="noopener">
         <span class="em">🧑‍🎤</span>
         <span class="tx"><strong>ONNA AI 캐릭터 교실</strong><span>1·2단계 — 캐릭터 기획 &amp; 프롬프트 만들기</span></span>
         <span class="go">›</span>
       </a>
-      <a class="linkcard" href="https://dashing-belekoy-2b1875.netlify.app/" target="_blank" rel="noopener">
+      <a class="linkcard" id="cardPrompt" href="https://dashing-belekoy-2b1875.netlify.app/" target="_blank" rel="noopener">
         <span class="em">🪄</span>
         <span class="tx"><strong>ONNA 프롬프트 메이커</strong><span>24가지 굿즈 스타일로 문장 다듬기 (가입 불필요)</span></span>
         <span class="go">›</span>
       </a>
-      <a class="linkcard" href="https://gemini.google.com/" target="_blank" rel="noopener">
+      <a class="linkcard" id="cardGemini" href="https://gemini.google.com/" target="_blank" rel="noopener">
         <span class="em">✨</span>
         <span class="tx"><strong>Google Gemini</strong><span>이미지 생성 — 학교 계정으로 로그인</span></span>
         <span class="go">›</span>
@@ -541,7 +541,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       <a class="ch-btn" id="canvaHintBtn" href="#" target="_blank" rel="noopener">🎨 캔바 학급 열기</a>
     </div>
     <div class="card">
-      <div class="card-t" style="margin-bottom:8px"><span class="ico">🖼️</span>내 굿즈 자랑하기</div>
+      <div class="card-t" style="margin-bottom:8px" id="workCardTitle"><span class="ico">🖼️</span>내 굿즈 자랑하기</div>
       <div class="upload" id="dropArea">
         <span class="big" id="dropIcon">📷</span>
         <span id="dropText">눌러서 작품 사진 올리기<br><span style="font-size:11px">자동으로 가볍게 압축돼요</span></span>
@@ -896,6 +896,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // 캔바(Canva Edu) 학급 초대 링크 — 기본 방에서 room 문서에 canvaUrl이 없을 때 쓰는 기본값
   var DEFAULT_CANVA_URL = 'https://www.canva.com/brand/join?token=kKEutG6VWadn0H04ngqS5Q&brandingVariant=edu&invitationDestinationType=group';
   var MAX_CHAT = 200, MAX_DESC = 60, MAX_REFL = 80, MAX_SPEECH = 30;
+  // 방 프리셋 — 특정 수업 방에만 적용되는 맞춤 설정.
+  // 여기에 없는 방(기본 방·기존 수업 방)은 지금까지의 동작 그대로입니다.
+  var ROOM_PRESETS = {
+    // 경남대 로컬크리에이터과 AI 특강 (2026-11-23 · 성인/대학생)
+    //  - 번호 없이 이름·닉네임만으로 입장 (adultEntry)
+    //  - 2교시는 ONNA 프롬프트 메이커 하나만 (tools)
+    //  - 3D 전시관은 20명 규모(액자 20개) 아담한 전시실 (hallFrames / hall)
+    'kyungnam-1123': { adultEntry: true, tools: ['prompt-maker'], hallFrames: 20, photoClass: true, hall: { RW: 23, RD: 17, RH: 5.0 } }
+  };
 
   /* ================= util ================= */
   function $(id) { return document.getElementById(id); }
@@ -928,10 +937,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var qs = new URLSearchParams(location.search);
   var roomRaw = (qs.get('room') || '').trim().toLowerCase();
   var room = roomRaw.replace(/[^a-z0-9_-]/g, '').slice(0, 40) || DEFAULT_ROOM;
+  var PRESET = ROOM_PRESETS[room] || {};
+  function presetTool(id) { return !PRESET.tools || PRESET.tools.indexOf(id) >= 0; }
   var pageUrl = location.origin + location.pathname + '?room=' + encodeURIComponent(room);
   $('entryRoom').textContent = room;
   $('headRoom').textContent = 'ONNA LIVE · ' + room;
   $('tpRoom').textContent = '방 코드: ' + room;
+
+  // 성인(대학생·교사) 수업 방: 번호 없이 이름·닉네임만으로 입장
+  if (PRESET.adultEntry) {
+    var numField = $('numField');
+    if (numField) numField.style.display = 'none';
+    var lead = $('entryLead');
+    if (lead) lead.innerHTML = '이름 또는 닉네임만 쓰면 바로 들어갑니다.<br>로그인 없이 3초 입장!';
+  }
 
   /* ================= 상태 ================= */
   var profile = null;
@@ -1115,6 +1134,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (title) title.textContent = on ? '오늘 쓸 도구 4가지' : '오늘 쓸 도구 3가지';
     $('canvaState').textContent = canva.source === 'custom' ? '지금: 내가 설정한 링크'
       : canva.source === 'default' ? '지금: 기본 링크(봉명중)' : '지금: 숨김';
+    renderTools();
+  }
+  // 2교시 도구 카드 — 방 프리셋에 없는 도구는 숨기고, 남은 개수에 맞춰 제목·안내를 맞춘다
+  function renderTools() {
+    var map = { cardChar: 'ai-character', cardPrompt: 'prompt-maker', cardGemini: 'gemini' };
+    Object.keys(map).forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.toggle('hidden', !presetTool(map[id]));
+    });
+    var n = 0;
+    document.querySelectorAll('#page2 .linkcard').forEach(function (a) {
+      if (!a.classList.contains('hidden')) n++;
+    });
+    var title = $('toolsTitle');
+    if (title) title.textContent = n <= 1 ? '오늘 쓸 도구' : '오늘 쓸 도구 ' + n + '가지';
+    var sub = $('toolsSub');
+    if (sub) sub.textContent = n <= 1
+      ? '아래 도구 하나만 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.'
+      : '순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.';
   }
 
   /* ================= 렌더: 채팅 ================= */
@@ -1135,7 +1173,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       row.className = 'msg' + (mine ? ' mine' : '') + (m.teacher ? ' teacher' : '');
       var who = document.createElement('div');
       who.className = 'who';
-      who.textContent = m.teacher ? '선' : (esc(m.num || '').slice(0, 2) || '?');
+      who.textContent = m.teacher ? '선' : (String(m.num || '').slice(0, 2) || String(m.name || '?').slice(0, 1));
       var col = document.createElement('div');
       col.className = 'bcol';
       var nm = document.createElement('div');
@@ -1494,11 +1532,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     L.push('');
     L.push('■ 작품 · 좋아요');
     works.slice().sort(function (a, b) { return likeCount(b) - likeCount(a); }).forEach(function (w, i) {
-      L.push((i + 1) + '. ' + (w.num || '') + '번 ' + (w.name || '') + ' — ' + (w.desc || '(설명 없음)') + ' (❤️ ' + likeCount(w) + ')');
+      L.push((i + 1) + '. ' + (w.num ? w.num + '번 ' : '') + (w.name || '') + ' — ' + (w.desc || '(설명 없음)') + ' (❤️ ' + likeCount(w) + ')');
     });
     L.push('');
     L.push('■ 오늘 수업 한 줄 소감');
-    reflections.slice().reverse().forEach(function (r) { L.push('- ' + (r.num || '') + '번 ' + (r.name || '') + ' : ' + (r.text || '')); });
+    reflections.slice().reverse().forEach(function (r) { L.push('- ' + (r.num ? r.num + '번 ' : '') + (r.name || '') + ' : ' + (r.text || '')); });
     download('온나라이브_' + room + '_수업요약_' + stamp() + '.txt', L.join('\r\n'), 'text/plain;charset=utf-8');
   }
 
@@ -1524,10 +1562,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function doEnter() {
     var num = ($('inNum').value || '').trim().replace(/[^0-9]/g, '').slice(0, 2);
     var name = ($('inName').value || '').trim().slice(0, 12);
-    if (!num) { toast('번호를 입력해 주세요'); $('inNum').focus(); return; }
+    var needNum = !PRESET.adultEntry;
+    if (needNum && !num) { toast('번호를 입력해 주세요'); $('inNum').focus(); return; }
     if (!name) { toast('이름 또는 닉네임을 입력해 주세요'); $('inName').focus(); return; }
     var old = loadProfile();
-    var p = { num: num, name: name, uid: (old && old.uid) || uid() };
+    var p = { num: needNum ? num : '', name: name, uid: (old && old.uid) || uid() };
     applyProfile(p);
     toast(name + '님, 입장 완료!');
   }
@@ -1623,8 +1662,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.addEventListener('error', function (e) {
     window.__onnaErr = (e.message || 'script error') + ' @' + (e.filename || '').slice(-24) + ':' + (e.lineno || 0) + ':' + (e.colno || 0);
   });
-  var HALL_TITLES = { 'bongmyeong-1119': '봉명중 3학년 AI 캐릭터 전시회', 'gwandong-microbit': '관동중 마이크로비트 게임 전시회' };
-  var HALL_SUBS = { 'bongmyeong-1119': '2026.11.19 · AI 캐릭터 시간표 · 잠금화면 굿즈' };
+  var HALL_TITLES = { 'bongmyeong-1119': '봉명중 3학년 AI 캐릭터 전시회', 'gwandong-microbit': '관동중 마이크로비트 게임 전시회', 'kyungnam-1123': '경남대 로컬크리에이터과 괌 사진전' };
+  var HALL_SUBS = { 'bongmyeong-1119': '2026.11.19 · AI 캐릭터 시간표 · 잠금화면 굿즈', 'kyungnam-1123': '2026.11.23 · AI 이미지 프롬프트 실습' };
   function hallTitleText() { return String(meta.galleryTitle || HALL_TITLES[room] || '우리반 작품 전시회').slice(0, 40); }
   function hallSubText() { return String(meta.gallerySub || HALL_SUBS[room] || ('ONNA LIVE · ' + room)).slice(0, 60); }
 
@@ -1633,8 +1672,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var isOpen = false, built = false, broken = false, running = false;
     var renderer = null, scene = null, camera = null, raycaster = null, canvasEl = null;
     var raf = 0, lastT = 0, clock = 0, hudAcc = 0, syncAcc = 0;
-    var RW = 26, RD = 20, RH = 5.4;
-    var player = { x: 0, z: 5.5, yaw: 0, look: -0.3, pose: '', poseUntil: 0, moving: false };
+    var HV = PRESET.hall || null;
+    var SMALL = !!HV;
+    var RW = HV ? HV.RW : 26, RD = HV ? HV.RD : 20, RH = HV ? HV.RH : 5.4;
+    var START_Z = RD / 2 - 4.5;
+    var FR = SMALL ? { FW: 1.62, FH: 2.02, CY: 1.68 } : { FW: 1.8, FH: 2.25, CY: 1.84 };
+    var player = { x: 0, z: START_Z, yaw: 0, look: -0.3, pose: '', poseUntil: 0, moving: false };
     var guide = null;
     var keys = {}, joy = { x: 0, y: 0 };
     var view = 'third';
@@ -1646,7 +1689,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var curWork = null, unsubComments = null, photoUrl = '';
     var mosaic = null, mosaicCanvas = null, mosaicTex = null, signMesh = null;
     var av = { c: '#7566c0', h: 'cap' };
-    var zone = { x1: -4.4, x2: 4.4, z1: -9.5, z2: -6.4 };
+    var zone = { x1: -4.4, x2: 4.4, z1: -(RD / 2 - 0.5), z2: -(RD / 2 - 3.6) };
     var fx = [], curFocus = null, hintTimer = 0;
     var AV_COLORS = ['#7566c0', '#ff8fab', '#4ecdc4', '#ffd166', '#7bc96f', '#4a90d9', '#f4845f', '#b892ff'];
     var AV_HATS = [{ id: 'none', label: '기본' }, { id: 'cap', label: '야구모자' }, { id: 'beanie', label: '비니' }, { id: 'bow', label: '리본' }, { id: 'flower', label: '꽃' }, { id: 'crown', label: '왕관' }];
@@ -1772,7 +1815,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function buildRoom() {
       var floorTex = woodTex();
       floorTex.wrapS = three.RepeatWrapping; floorTex.wrapT = three.RepeatWrapping;
-      floorTex.repeat.set(6, 5);
+      floorTex.repeat.set(RW / 26 * 6, RD / 20 * 5);
       var floor = new three.Mesh(new three.PlaneGeometry(RW, RD), new three.MeshLambertMaterial({ map: floorTex }));
       floor.rotation.x = -Math.PI / 2;
       scene.add(floor);
@@ -1786,26 +1829,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var wood = new three.MeshLambertMaterial({ color: 0xb98a5a });
 
       addBox(0, RH / 2, -RD / 2 - 0.15, RW, RH, 0.3, wall);
-      addBox(-7.35, RH / 2, RD / 2 + 0.15, RW / 2 - 1.7, RH, 0.3, wall);
-      addBox(7.35, RH / 2, RD / 2 + 0.15, RW / 2 - 1.7, RH, 0.3, wall);
-      addBox(0, RH - 0.9, RD / 2 + 0.15, 3.4, 1.8, 0.3, wall);
+      var DW = 3.4;                     // 출입구 폭
+      var SW = (RW - DW) / 2;           // 정면 벽 좌·우 폭
+      var SX = DW / 2 + SW / 2;         // 정면 벽 좌·우 중심
+      var postH = RH - 1.2;             // 출입구 기둥 높이
+      addBox(-SX, RH / 2, RD / 2 + 0.15, SW, RH, 0.3, wall);
+      addBox(SX, RH / 2, RD / 2 + 0.15, SW, RH, 0.3, wall);
+      addBox(0, RH - 0.9, RD / 2 + 0.15, DW, 1.8, 0.3, wall);
       addBox(-RW / 2 - 0.15, RH / 2, 0, 0.3, RH, RD, wall);
       addBox(RW / 2 + 0.15, RH / 2, 0, 0.3, RH, RD, wall);
 
       // 딥그린 포인트 띠
       addBox(0, 0.45, -RD / 2 + 0.02, RW, 0.9, 0.05, green);
-      addBox(-7.35, 0.45, RD / 2 - 0.02, RW / 2 - 1.7, 0.9, 0.05, green);
-      addBox(7.35, 0.45, RD / 2 - 0.02, RW / 2 - 1.7, 0.9, 0.05, green);
+      addBox(-SX, 0.45, RD / 2 - 0.02, SW, 0.9, 0.05, green);
+      addBox(SX, 0.45, RD / 2 - 0.02, SW, 0.9, 0.05, green);
       addBox(-RW / 2 + 0.02, 0.45, 0, 0.05, 0.9, RD, green);
       addBox(RW / 2 - 0.02, 0.45, 0, 0.05, 0.9, RD, green);
 
       // 입구 아치
-      addBox(-1.85, 2.1, RD / 2 - 0.02, 0.3, 4.2, 0.34, green);
-      addBox(1.85, 2.1, RD / 2 - 0.02, 0.3, 4.2, 0.34, green);
-      addBox(0, 4.15, RD / 2 - 0.02, 4.0, 0.3, 0.34, green);
+      addBox(-DW / 2 - 0.15, postH / 2, RD / 2 - 0.02, 0.3, postH, 0.34, green);
+      addBox(DW / 2 + 0.15, postH / 2, RD / 2 - 0.02, 0.3, postH, 0.34, green);
+      addBox(0, postH - 0.05, RD / 2 - 0.02, DW + 0.6, 0.3, 0.34, green);
 
-      signMesh = new three.Mesh(new three.PlaneGeometry(7.4, 1.4), new three.MeshBasicMaterial({ map: signTex() }));
-      signMesh.position.set(0, 4.95, RD / 2 - 0.04);
+      var signW = Math.min(7.4, RW - 1.5);
+      signMesh = new three.Mesh(new three.PlaneGeometry(signW, signW * 0.19), new three.MeshBasicMaterial({ map: signTex() }));
+      signMesh.position.set(0, RH - 0.45, RD / 2 - 0.04);
       signMesh.rotation.y = Math.PI;
       scene.add(signMesh);
 
@@ -1823,29 +1871,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       // 포토존 러그
       var rug = new three.Mesh(new three.CylinderGeometry(2.9, 2.9, 0.05, 40), new three.MeshLambertMaterial({ color: 0xa8d5c4 }));
-      rug.position.set(0, 0.025, -7.9);
+      rug.position.set(0, 0.025, -(RD / 2 - 2.1));
       scene.add(rug);
       var ring = new three.Mesh(new three.CylinderGeometry(2.45, 2.45, 0.06, 40), new three.MeshLambertMaterial({ color: 0xf7f1e2 }));
-      ring.position.set(0, 0.03, -7.9);
+      ring.position.set(0, 0.03, -(RD / 2 - 2.1));
       scene.add(ring);
 
-      // 가벽 2개
-      [-6.5, 6.5].forEach(function (cx) {
-        addBox(cx, 1.7, 0, 6.4, 3.4, 0.28, wall);
-        addBox(cx, 3.47, 0, 6.66, 0.16, 0.42, wood);
-        solids.push({ x1: cx - 3.2, x2: cx + 3.2, z1: -0.16, z2: 0.16 });
+      // 가벽 2개 (전시실 폭에 맞춰 위치·폭을 함께 줄인다)
+      var CX = RW / 4, PW = RW / 4 - 0.1;
+      [-CX, CX].forEach(function (cx) {
+        addBox(cx, 1.7, 0, PW, 3.4, 0.28, wall);
+        addBox(cx, 3.47, 0, PW + 0.26, 0.16, 0.42, wood);
+        solids.push({ x1: cx - PW / 2, x2: cx + PW / 2, z1: -0.16, z2: 0.16 });
       });
 
       // 벤치
-      [[-3.6, 4.2, 0], [3.6, 4.2, 0]].forEach(function (p) {
-        addBox(p[0], 0.46, p[1], 2.6, 0.12, 0.6, wood);
+      var BX = RW / 26 * 3.6, BZ = RD / 20 * 4.2, BW = 2.6;
+      [[-BX, BZ], [BX, BZ]].forEach(function (p) {
+        addBox(p[0], 0.46, p[1], BW, 0.12, 0.6, wood);
         addBox(p[0] - 1.1, 0.22, p[1], 0.16, 0.44, 0.5, wood);
         addBox(p[0] + 1.1, 0.22, p[1], 0.16, 0.44, 0.5, wood);
-        solids.push({ x1: p[0] - 1.3, x2: p[0] + 1.3, z1: p[1] - 0.35, z2: p[1] + 0.35 });
+        solids.push({ x1: p[0] - BW / 2, x2: p[0] + BW / 2, z1: p[1] - 0.35, z2: p[1] + 0.35 });
       });
 
       // 화분
-      [[-11.6, -8.4], [11.6, -8.4], [-11.6, 8.2], [11.6, 8.2]].forEach(function (p) {
+      var PX = RW / 2 - 1.4, PZ1 = -(RD / 2 - 1.6), PZ2 = RD / 2 - 1.8;
+      [[-PX, PZ1], [PX, PZ1], [-PX, PZ2], [PX, PZ2]].forEach(function (p) {
         var pot = new three.Mesh(new three.CylinderGeometry(0.42, 0.32, 0.62, 14), new three.MeshLambertMaterial({ color: 0xc98a6b }));
         pot.position.set(p[0], 0.31, p[1]);
         scene.add(pot);
@@ -1864,10 +1915,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       dir.position.set(7, 13, 9); scene.add(dir);
       [[-7.5, -5], [7.5, -5], [-7.5, 5], [7.5, 5], [0, -7.5], [0, 1]].forEach(function (p) {
         var l = new three.PointLight(0xffe9c4, 0.42, 17, 2);
-        l.position.set(p[0], 4.5, p[1]);
+        l.position.set(p[0] * RW / 26, RH - 0.9, p[1] * RD / 20);
         scene.add(l);
         var fix = new three.Mesh(new three.CylinderGeometry(0.17, 0.13, 0.34, 10), new three.MeshBasicMaterial({ color: 0xfff6dc }));
-        fix.position.set(p[0], RH - 0.18, p[1]);
+        fix.position.set(p[0] * RW / 26, RH - 0.18, p[1] * RD / 20);
         scene.add(fix);
       });
     }
@@ -1887,9 +1938,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       c.fillStyle = 'rgba(255,247,232,.72)';
       c.fillText(fitText(c, hallSubText(), w - 110, 23, 600), w / 2, 86);
 
-      var list = works.slice(0, 16);
-      var cols = 8, rows = 2, tw = 112, th = 110, gap = 8;
-      var sx = (w - (cols * tw + (cols - 1) * gap)) / 2, sy = 116;
+      var list = works.slice(0, SMALL ? 20 : 16);
+      var cols = SMALL ? 5 : 8, rows = SMALL ? 4 : 2, tw = SMALL ? 160 : 112, th = SMALL ? 84 : 110, gap = 8;
+      var sx = (w - (cols * tw + (cols - 1) * gap)) / 2, sy = SMALL ? 100 : 116;
       for (var i = 0; i < cols * rows; i++) {
         var x = sx + (i % cols) * (tw + gap);
         var y = sy + Math.floor(i / cols) * (th + gap);
@@ -1924,6 +1975,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function buildLayout() {
       var L = [];
       // 입구에서 바로 보이는 중앙 가벽 앞면 → 양쪽 앞면 → 뒷면 순서
+      if (SMALL) {
+        // 20명 규모: 가벽 앞면 3×2 = 6, 가벽 뒷면 2×2 = 4, 좌우 벽 3×2 = 6, 안쪽 벽 4 = 20개
+        var pPitch = (RW / 4 - 0.1) / 3;
+        [pPitch, 0, -pPitch].forEach(function (dx) {
+          L.push({ x: -RW / 4 + dx, z: 0.18, rot: 0 });
+          L.push({ x: RW / 4 + dx, z: 0.18, rot: 0 });
+        });
+        [-1.4, 1.4].forEach(function (dx) {
+          L.push({ x: -RW / 4 + dx, z: -0.18, rot: Math.PI });
+          L.push({ x: RW / 4 + dx, z: -0.18, rot: Math.PI });
+        });
+        var sideZ = RD * 0.31;
+        [sideZ, 0, -sideZ].forEach(function (z) { L.push({ x: -RW / 2 + 0.16, z: z, rot: Math.PI / 2 }); });
+        [sideZ, 0, -sideZ].forEach(function (z) { L.push({ x: RW / 2 - 0.16, z: z, rot: -Math.PI / 2 }); });
+        var b1 = RW * 0.235, b2 = RW * 0.357;
+        [-b2, -b1, b1, b2].forEach(function (x) { L.push({ x: x, z: -RD / 2 + 0.16, rot: 0 }); });
+        return L;
+      }
       var DX = [2.1, 0, -2.1];
       DX.forEach(function (dx) {
         L.push({ x: -6.5 + dx, z: 0.18, rot: 0 });
@@ -1944,7 +2013,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var g = new three.Group();
       g.position.set(spec.x, 0, spec.z);
       g.rotation.y = spec.rot;
-      var FW = 1.8, FH = 2.25, CY = 1.84;
+      var FW = FR.FW, FH = FR.FH, CY = FR.CY;
       var fbox = new three.Mesh(new three.BoxGeometry(FW, FH, 0.1), new three.MeshLambertMaterial({ color: 0xc9a06b }));
       fbox.position.set(0, CY, 0);
       var mat = new three.Mesh(new three.PlaneGeometry(FW - 0.18, FH - 0.18), new three.MeshLambertMaterial({ color: 0xfffdf7 }));
@@ -1952,8 +2021,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var pic = new three.Mesh(new three.PlaneGeometry(1, 1), new three.MeshBasicMaterial({ map: emptyArtTex() }));
       pic.position.set(0, CY, 0.058);
       pic.userData.frame = null;
-      var plate = new three.Mesh(new three.PlaneGeometry(1.72, 0.37), new three.MeshBasicMaterial({ map: emptyPlateTex() }));
-      plate.position.set(0, CY - FH / 2 - 0.26, 0.03);
+      var plate = new three.Mesh(new three.PlaneGeometry(FW - 0.08, FH * 0.164), new three.MeshBasicMaterial({ map: emptyPlateTex() }));
+      plate.position.set(0, CY - FH / 2 - FH * 0.115, 0.03);
       g.add(fbox); g.add(mat); g.add(pic); g.add(plate);
       scene.add(g);
       return { group: g, pic: pic, plate: plate, FW: FW, FH: FH, CY: CY, work: null };
@@ -1971,7 +2040,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!w || !w.image) {
         f.pic.material.map = emptyArtTex();
         f.pic.material.needsUpdate = true;
-        f.pic.scale.set(1.42, 1.42, 1);
+        var eSide = Math.min(1.42, f.FW - 0.3);
+        f.pic.scale.set(eSide, eSide, 1);
         f.plate.material.map = emptyPlateTex();
         f.plate.material.needsUpdate = true;
         f.work = null;
@@ -2275,7 +2345,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el('guideBtn').classList.toggle('hidden', inz);
     }
     function goPhoto() {
-      guide = { x: 0, z: -7.7 };
+      guide = { x: 0, z: -(RD / 2 - 2.3) };
       player.yaw = 0;
       hint('포토존으로 걸어갑니다 · 도착하면 📸 찰칵 버튼이 나타나요');
     }
@@ -2472,7 +2542,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ff(fs1, '800');
       c.fillStyle = '#fff7e8';
       c.fillText(clipText(c, hallTitleText(), w - pad * 2), pad, h - band * 0.47);
-      var right = ((profile ? profile.num + '번 ' + profile.name + ' · ' : '') + new Date().toLocaleDateString('ko-KR'));
+      var right = ((profile ? (profile.num ? profile.num + '번 ' : '') + profile.name + ' · ' : '') + new Date().toLocaleDateString('ko-KR'));
       ff(fs2, '600');
       var rw = c.measureText(right).width;
       c.fillStyle = 'rgba(255,247,232,.85)';
@@ -2745,7 +2815,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       scene = new three.Scene();
       scene.background = new three.Color(0x1b2136);
       camera = new three.PerspectiveCamera(64, 1, 0.1, 140);
-      camera.position.set(0, 2.4, 9.6);
+      camera.position.set(0, 2.4, RD / 2 - 0.4);
       raycaster = new three.Raycaster();
       loadAv();
       buildRoom();
@@ -2863,7 +2933,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       isOpen: function () { return isOpen; },
       syncWorks: function () { if (built) syncWorks(); },
       onMeta: onMeta,
-      setProfile: function (p) { if (built && p) { player.x = 0; player.z = 5.5; player.yaw = 0; applyAvatar(false); } }
+      setProfile: function (p) { if (built && p) { player.x = 0; player.z = START_Z; player.yaw = 0; applyAvatar(false); } }
     };
   })();
 
@@ -3732,6 +3802,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   renderCanva();
   // 새 아이스브레이킹 방은 손그림 탭부터 보이게 (다른 방은 기존처럼 1교시)
   if (room === 'ai-character') switchTab('4');
+
+  // 사진전 수업 방: 3교시 문구를 '작품' 기준으로
+  if (PRESET.photoClass) {
+    var t3Btn = document.querySelector('.tab[data-tab="3"]');
+    if (t3Btn) t3Btn.innerHTML = '<b>3교시</b>작품 자랑·투표';
+    var wct = $('workCardTitle');
+    if (wct) wct.innerHTML = '<span class="ico">🖼️</span>내 작품 자랑하기';
+    var wd = $('workDesc');
+    if (wd) wd.placeholder = '한 줄 설명 (예: 괌 바다에서 본 노을)';
+  }
+  if (PRESET.hallFrames && HALL_TITLES[room]) {
+    var hti = $('hallTitleInput');
+    if (hti) hti.placeholder = '예: ' + HALL_TITLES[room];
+  }
 
   // 연결 상태가 12초 동안 idle이면 안내 (Firestore 미설정 등)
   setTimeout(function () {

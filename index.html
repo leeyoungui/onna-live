@@ -1010,10 +1010,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (submitNote) {
       submitNote.classList.remove('hidden');
       var submitBody = $('submitNoteBody');
+      // class-note 의 span 은 block 이라 줄마다 span 으로 나눈다 (안에 <b> 를 쓰면 줄이 갈라진다)
       if (submitBody) submitBody.innerHTML =
-        '파일 이름은 <code>' + PRESET.filePrefix + '_홍길동</code> 처럼 <b>반 코드_이름</b>으로 저장해 올려 주세요.'
-        + ' (3학년 ' + PRESET.classNo + '반 → ' + PRESET.filePrefix + ')<br>'
-        + '44mm 핀버튼·키링에 함께 쓰는 원형 도안 PNG로 저장합니다.';
+        '<span>파일 이름은 <code>' + PRESET.filePrefix + '_홍길동</code> 처럼 반 코드_이름으로 저장해 올려 주세요.'
+        + ' (3학년 ' + PRESET.classNo + '반 → ' + PRESET.filePrefix + ')</span>'
+        + '<span>44mm 핀버튼·키링에 함께 쓰는 원형 도안 PNG로 저장합니다.</span>';
     }
   }
 

@@ -6,6 +6,7 @@
 - **앱 주소**: https://leeyoungui.github.io/onna-live/
 - **기본 수업 방**: `bongmyeong-1119` (봉명중 3학년 AI 캐릭터 수업, 2026-11-19)
 - **경남대 로컬크리에이터과 방**: https://leeyoungui.github.io/onna-live/?room=kyungnam-1123 (2026-11-23 사진 프롬프트 실습 · QR: `qr_kyungnam-1123.png`)
+- **밀양여중 3학년 반별 방**: https://leeyoungui.github.io/onna-live/?room=miryang-1 ~ `miryang-7` (2026-12-09 AI 캐릭터·44mm 핀버튼/키링 · 반별 QR: `qr_miryang-1.png` ~ `qr_miryang-7.png`)
 - **손그림 3D 아이스브레이킹 방**: https://leeyoungui.github.io/onna-live/?room=ai-character (QR: `qr_ai-character.png`)
 - 다른 수업은 주소 뒤에 `?room=방이름`만 붙이면 됩니다. 예) `?room=gwandong-microbit`
 
@@ -26,6 +27,7 @@
 | 방 | 설정 |
 |---|---|
 | `kyungnam-1123` | ① 번호 없이 **이름·닉네임만으로 입장**(성인/대학생) — 번호 칸 숨김, `num`은 빈 값이라 채팅·작품 카드·전시관 명패에 `번`이 붙지 않음 ② 2교시는 **ONNA 프롬프트 메이커 1개만** (제목 `오늘 쓸 도구`) ③ 3D 전시관이 **20명 규모**(액자 20개, 전시실 23×17×5m) ④ 기본 전시관 제목 `경남대 로컬크리에이터과 괌 사진전` / `2026.11.23 · AI 이미지 프롬프트 실습` ⑤ 3교시 문구를 `작품 자랑·투표`로 |
+| `miryang-1` ~ `miryang-7` | ① 입장 화면·상단에 반 이름(`밀양여중 3-N반 · AI 캐릭터 굿즈 교실`) ② 2교시 도구 3가지: **ONNA 프롬프트 메이커 · Google Gemini · 캔바(Canva) 굿즈 편집**(canva.com 로그인 안내) ③ 3교시 제출 파일 이름을 `301_홍길동` ~ `307_홍길동`(반 코드_이름)으로 안내, 44mm 원형 도안 PNG ④ 3D 전시관 기본 제목 `밀양여중 3-N반 AI 캐릭터 굿즈 전시회` / `2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링` |
 
 > 20명 전시관은 가벽 앞면 6 · 가벽 뒷면 4 · 좌우 벽 6 · 안쪽 벽 4 = 액자 20개이고, 포토존 모자이크도 5×4=20칸으로 맞춰집니다.
 

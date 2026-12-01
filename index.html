@@ -184,6 +184,16 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
   box-shadow:0 4px 12px rgba(125,42,232,.26);
 }
 .canva-hint .ch-btn:active{transform:scale(.97)}
+.class-note{
+  font-size:11.5px;color:#4b2ea8;line-height:1.55;background:linear-gradient(135deg,#f6f0ff 0%,#eefaff 100%);
+  border:1px solid #dcc9ff;border-radius:14px;padding:10px 12px;margin-bottom:10px;
+}
+.class-note b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px}
+.class-note span{display:block;color:#5d5678}
+.class-note code{
+  background:#fff;border:1px solid #e3d9ff;border-radius:5px;padding:0 4px;
+  font-weight:800;color:#4b2ea8;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
+}
 
 /* ---------- gallery ---------- */
 .upload{
@@ -500,7 +510,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
         <span class="tx"><strong>ONNA AI 캐릭터 교실</strong><span>1·2단계 — 캐릭터 기획 &amp; 프롬프트 만들기</span></span>
         <span class="go">›</span>
       </a>
-      <a class="linkcard" id="cardPrompt" href="https://leeyoungui.github.io/onna-prompt/" target="_blank" rel="noopener">
+      <a class="linkcard" id="cardPrompt" href="https://dashing-belekoy-2b1875.netlify.app/" target="_blank" rel="noopener">
         <span class="em">🪄</span>
         <span class="tx"><strong>ONNA 프롬프트 메이커</strong><span>24가지 굿즈 스타일로 문장 다듬기 (가입 불필요)</span></span>
         <span class="go">›</span>
@@ -512,9 +522,13 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       </a>
       <a class="linkcard canva hidden" id="canvaCard" href="#" target="_blank" rel="noopener">
         <span class="em">🎨</span>
-        <span class="tx"><strong>캔바(Canva) 학급 초대 링크<span class="badge">EDU</span></strong><span>3단계 — 만든 이미지로 굿즈 편집하기 (새 탭에서 열림)</span></span>
+        <span class="tx"><strong><span id="canvaCardTitle">캔바(Canva) 학급 초대 링크</span><span class="badge" id="canvaBadge">EDU</span></strong><span id="canvaCardNote">3단계 — 만든 이미지로 굿즈 편집하기 (새 탭에서 열림)</span></span>
         <span class="go">›</span>
       </a>
+      <div class="class-note hidden" id="toolNote">
+        <b>🎯 44mm 원형 도안으로 만들 거예요</b>
+        <span>이미지는 정사각형(1:1)으로 만들고, 얼굴과 글자는 가운데 원 안에 들어오게 배치하세요. 만든 이미지는 3교시에 올립니다.</span>
+      </div>
     </div>
 
     <div class="card">
@@ -539,6 +553,10 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
     <div class="canva-hint hidden" id="canvaHint">
       <span class="ch-tx"><b>아직 캔바 편집 전이라면?</b><span>캔바에서 굿즈를 마무리하고 PNG로 저장한 뒤, 아래에 올려 주세요.</span></span>
       <a class="ch-btn" id="canvaHintBtn" href="#" target="_blank" rel="noopener">🎨 캔바 학급 열기</a>
+    </div>
+    <div class="class-note hidden" id="submitNote">
+      <b>📌 제출 파일 이름 · 44mm 원형 도안 PNG</b>
+      <span id="submitNoteBody"></span>
     </div>
     <div class="card">
       <div class="card-t" style="margin-bottom:8px" id="workCardTitle"><span class="ico">🖼️</span>내 굿즈 자랑하기</div>
@@ -896,6 +914,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // 캔바(Canva Edu) 학급 초대 링크 — 기본 방에서 room 문서에 canvaUrl이 없을 때 쓰는 기본값
   var DEFAULT_CANVA_URL = 'https://www.canva.com/brand/join?token=kKEutG6VWadn0H04ngqS5Q&brandingVariant=edu&invitationDestinationType=group';
   var MAX_CHAT = 200, MAX_DESC = 60, MAX_REFL = 80, MAX_SPEECH = 30;
+  // 밀양여중 3학년 반별 방 — miryang-1 ~ miryang-7 (2026-12-09 · AI 캐릭터 굿즈)
+  //  - 입장 화면·상단에 반 이름 표시 (shortTitle / title)
+  //  - 2교시 도구: ONNA 프롬프트 메이커 · 캔바(로그인 안내) · Google Gemini
+  //  - 3교시 제출: 301_홍길동 형식(반 코드_이름) · 44mm 원형 도안 PNG (filePrefix)
+  //  - 3D 전시관 제목·부제 기본값 (hallTitle / hallSub)
+  function miryangPreset(n) {
+    return {
+      classNo: n,
+      title: '밀양여중 3-' + n + '반 · AI 캐릭터 굿즈 교실',
+      shortTitle: '밀양여중 3-' + n + '반',
+      tools: ['prompt-maker', 'gemini'],
+      canvaUrl: 'https://www.canva.com/',
+      canvaTitle: '캔바(Canva) 굿즈 편집',
+      canvaNote: '구글 계정으로 로그인 → 44mm 원형 도안 편집 (새 탭)',
+      hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
+      hallSub: '2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링',
+      filePrefix: '30' + n
+    };
+  }
   // 방 프리셋 — 특정 수업 방에만 적용되는 맞춤 설정.
   // 여기에 없는 방(기본 방·기존 수업 방)은 지금까지의 동작 그대로입니다.
   var ROOM_PRESETS = {
@@ -903,7 +940,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     //  - 번호 없이 이름·닉네임만으로 입장 (adultEntry)
     //  - 2교시는 ONNA 프롬프트 메이커 하나만 (tools)
     //  - 3D 전시관은 20명 규모(액자 20개) 아담한 전시실 (hallFrames / hall)
-    'kyungnam-1123': { adultEntry: true, tools: ['prompt-maker'], hallFrames: 20, photoClass: true, hall: { RW: 23, RD: 17, RH: 5.0 } }
+    'kyungnam-1123': { adultEntry: true, tools: ['prompt-maker'], hallFrames: 20, photoClass: true, hall: { RW: 23, RD: 17, RH: 5.0 } },
+    // 밀양여중 3학년 반별 AI 캐릭터·굿즈 교실 (2026-12-09 · 7개 반)
+    'miryang-1': miryangPreset(1),
+    'miryang-2': miryangPreset(2),
+    'miryang-3': miryangPreset(3),
+    'miryang-4': miryangPreset(4),
+    'miryang-5': miryangPreset(5),
+    'miryang-6': miryangPreset(6),
+    'miryang-7': miryangPreset(7)
   };
 
   /* ================= util ================= */
@@ -940,9 +985,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var PRESET = ROOM_PRESETS[room] || {};
   function presetTool(id) { return !PRESET.tools || PRESET.tools.indexOf(id) >= 0; }
   var pageUrl = location.origin + location.pathname + '?room=' + encodeURIComponent(room);
-  $('entryRoom').textContent = room;
-  $('headRoom').textContent = 'ONNA LIVE · ' + room;
+  $('entryRoom').textContent = PRESET.shortTitle || room;
+  $('headRoom').textContent = PRESET.title || ('ONNA LIVE · ' + room);
   $('tpRoom').textContent = '방 코드: ' + room;
+  if (PRESET.title) { try { document.title = PRESET.title + ' · 온나 라이브 교실'; } catch (e) {} }
 
   // 성인(대학생·교사) 수업 방: 번호 없이 이름·닉네임만으로 입장
   if (PRESET.adultEntry) {
@@ -950,6 +996,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (numField) numField.style.display = 'none';
     var lead = $('entryLead');
     if (lead) lead.innerHTML = '이름 또는 닉네임만 쓰면 바로 들어갑니다.<br>로그인 없이 3초 입장!';
+  }
+
+  // 반별 수업 방: 입장 안내 · 2교시 도안 팁 · 3교시 제출 파일 이름 안내
+  if (PRESET.shortTitle) {
+    var leadClass = $('entryLead');
+    if (leadClass) leadClass.innerHTML = PRESET.shortTitle + ' 수업 방입니다.<br>번호와 이름만 쓰면 로그인 없이 바로 들어갑니다.';
+  }
+  if (PRESET.filePrefix) {
+    var toolNote = $('toolNote');
+    if (toolNote) toolNote.classList.remove('hidden');
+    var submitNote = $('submitNote');
+    if (submitNote) {
+      submitNote.classList.remove('hidden');
+      var submitBody = $('submitNoteBody');
+      if (submitBody) submitBody.innerHTML =
+        '파일 이름은 <code>' + PRESET.filePrefix + '_홍길동</code> 처럼 <b>반 코드_이름</b>으로 저장해 올려 주세요.'
+        + ' (3학년 ' + PRESET.classNo + '반 → ' + PRESET.filePrefix + ')<br>'
+        + '44mm 핀버튼·키링에 함께 쓰는 원형 도안 PNG로 저장합니다.';
+    }
   }
 
   /* ================= 상태 ================= */
@@ -1115,6 +1180,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var v = String(d.canvaUrl == null ? '' : d.canvaUrl).trim();
       return { url: v, source: v ? 'custom' : 'off' };
     }
+    if (PRESET.canvaUrl) return { url: PRESET.canvaUrl, source: 'preset' };
     if (room === DEFAULT_ROOM && DEFAULT_CANVA_URL) return { url: DEFAULT_CANVA_URL, source: 'default' };
     return { url: '', source: 'off' };
   }
@@ -1130,9 +1196,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       hint.classList.toggle('hidden', !on);
       if (hintBtn) { if (on) hintBtn.href = canva.url; else hintBtn.removeAttribute('href'); }
     }
+    var cTitle = $('canvaCardTitle'), cNote = $('canvaCardNote'), cBadge = $('canvaBadge');
+    if (cTitle) cTitle.textContent = PRESET.canvaTitle || '캔바(Canva) 학급 초대 링크';
+    if (cNote) cNote.textContent = PRESET.canvaNote || '3단계 — 만든 이미지로 굿즈 편집하기 (새 탭에서 열림)';
+    if (cBadge) cBadge.classList.toggle('hidden', !!PRESET.canvaTitle);
     var title = $('toolsTitle');
     if (title) title.textContent = on ? '오늘 쓸 도구 4가지' : '오늘 쓸 도구 3가지';
     $('canvaState').textContent = canva.source === 'custom' ? '지금: 내가 설정한 링크'
+      : canva.source === 'preset' ? '지금: 수업 기본 링크'
       : canva.source === 'default' ? '지금: 기본 링크(봉명중)' : '지금: 숨김';
     renderTools();
   }
@@ -1664,8 +1735,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   var HALL_TITLES = { 'bongmyeong-1119': '봉명중 3학년 AI 캐릭터 전시회', 'gwandong-microbit': '관동중 마이크로비트 게임 전시회', 'kyungnam-1123': '경남대 로컬크리에이터과 괌 사진전' };
   var HALL_SUBS = { 'bongmyeong-1119': '2026.11.19 · AI 캐릭터 시간표 · 잠금화면 굿즈', 'kyungnam-1123': '2026.11.23 · AI 이미지 프롬프트 실습' };
-  function hallTitleText() { return String(meta.galleryTitle || HALL_TITLES[room] || '우리반 작품 전시회').slice(0, 40); }
-  function hallSubText() { return String(meta.gallerySub || HALL_SUBS[room] || ('ONNA LIVE · ' + room)).slice(0, 60); }
+  function hallTitleText() { return String(meta.galleryTitle || PRESET.hallTitle || HALL_TITLES[room] || '우리반 작품 전시회').slice(0, 40); }
+  function hallSubText() { return String(meta.gallerySub || PRESET.hallSub || HALL_SUBS[room] || ('ONNA LIVE · ' + room)).slice(0, 60); }
 
   var Hall = (function () {
     var three = (typeof THREE !== 'undefined') ? THREE : null;
@@ -3812,9 +3883,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var wd = $('workDesc');
     if (wd) wd.placeholder = '한 줄 설명 (예: 괌 바다에서 본 노을)';
   }
-  if (PRESET.hallFrames && HALL_TITLES[room]) {
+  var hallDefTitle = PRESET.hallTitle || HALL_TITLES[room];
+  if ((PRESET.hallFrames || PRESET.hallTitle) && hallDefTitle) {
     var hti = $('hallTitleInput');
-    if (hti) hti.placeholder = '예: ' + HALL_TITLES[room];
+    if (hti) hti.placeholder = '예: ' + hallDefTitle;
   }
 
   // 연결 상태가 12초 동안 idle이면 안내 (Firestore 미설정 등)

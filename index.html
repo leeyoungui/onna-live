@@ -954,7 +954,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     'miryang-4': miryangPreset(4),
     'miryang-5': miryangPreset(5),
     'miryang-6': miryangPreset(6),
-    'miryang-7': miryangPreset(7)
+    'miryang-7': miryangPreset(7),
+    // 밀양여중 협력강사 수업 시연 연습 전용 방
+    //  - 1반 설정(2교시 도구 4종·3교시 패들렛·44mm 원형 안내·filePrefix 301)을 그대로 상속
+    //  - 이름만 '협력강사 시연 연습실'로 바꿔 실제 수업 방과 구분
+    'miryang-practice': Object.assign({}, miryangPreset(1), {
+      title: '밀양여중 협력강사 · 수업 시연 연습실',
+      shortTitle: '협력강사 시연 연습실',
+      hallTitle: '밀양여중 AI 캐릭터 굿즈 시연 전시회',
+      hallSub: '협력강사 수업 시연 연습 · 44mm 핀버튼·키링'
+    })
   };
 
   /* ================= util ================= */

@@ -558,6 +558,11 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       <b>📌 제출 파일 이름 · 44mm 원형 도안 PNG</b>
       <span id="submitNoteBody"></span>
     </div>
+    <a class="linkcard hidden" id="padletCard" href="#" target="_blank" rel="noopener">
+      <span class="em">📌</span>
+      <span class="tx"><strong>우리 반 발표 카드 공유하기 (패들렛)</strong><span>발표 카드 PNG를 3학년 반별 칸에 올려 주세요 (새 탭)</span></span>
+      <span class="go">›</span>
+    </a>
     <div class="card">
       <div class="card-t" style="margin-bottom:8px" id="workCardTitle"><span class="ico">🖼️</span>내 굿즈 자랑하기</div>
       <div class="upload" id="dropArea">
@@ -928,6 +933,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       canvaUrl: 'https://www.canva.com/',
       canvaTitle: '캔바(Canva) 굿즈 편집',
       canvaNote: '구글 계정으로 로그인 → 44mm 원형 도안 편집 (새 탭)',
+      padletUrl: 'https://padlet.com/onnaeduclub/3-s0261e2yw9fp0g4ztqbj',
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
       hallSub: '2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링',
       filePrefix: '30' + n
@@ -1184,6 +1190,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (PRESET.canvaUrl) return { url: PRESET.canvaUrl, source: 'preset' };
     if (room === DEFAULT_ROOM && DEFAULT_CANVA_URL) return { url: DEFAULT_CANVA_URL, source: 'default' };
     return { url: '', source: 'off' };
+  }
+  /* ================= 렌더: 패들렛 공유 링크 (방 프리셋에 padletUrl이 있을 때만) ================= */
+  function renderPadlet() {
+    var card = $('padletCard');
+    if (!card) return;
+    var url = String(PRESET.padletUrl || '').trim();
+    var on = /^https?:\/\/\S+/i.test(url);
+    card.classList.toggle('hidden', !on);
+    if (on) card.href = url; else card.removeAttribute('href');
   }
   function canvaOn() { return /^https?:\/\/\S+/i.test(canva.url || ''); }
   function renderCanva() {
@@ -3874,6 +3889,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   if (meta.quizTitle) renderMeta();
   renderCanva();
+  renderPadlet();
   // 새 아이스브레이킹 방은 손그림 탭부터 보이게 (다른 방은 기존처럼 1교시)
   if (room === 'ai-character') switchTab('4');
 

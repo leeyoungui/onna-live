@@ -153,3 +153,5 @@
 | `onna-live-46-bongmyeong-hall-32frames-2026-11-22.png` | 기존 방 3D 전시관 액자 32개·작품 13점 그대로(회귀 확인) |
 | `onna-live-47-kyungnam-tab3-list-20works-2026-11-22.png` | 3교시 목록 — 작품 20점, 이름만 표시 |
 | `onna-live-48-kyungnam-room-empty-final-2026-11-22.png` | 테스트 데이터 정리 후 빈 방 상태 |
+| `onna-live-49-teacher-zip-bulk-2026-12-06.png` | 교사 패널 — `📦 이 반 굿즈 도안 한 번에 받기(ZIP)` 버튼과 내려받은 크기 표시 |
+| `onna-live-50-upload-1200px-toast-2026-12-06.png` | 3교시 업로드 — 1200×1200 PNG(63KB)로 준비된 미리보기와 안내 문구 |

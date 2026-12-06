@@ -1786,7 +1786,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       return zip.generateAsync({ type: 'blob', compression: 'STORE' });
     }).then(function (blob) {
       var now = new Date();
-      var name = '온나라이브_' + room + '_굿즈도안_' + ymd(now) + '_' + pad(now.getHours()) + pad(now.getMinutes()) + '.zip';
+      var name = '온나라이브_' + room + '_굿즈도안_' + ymd(now) + '_'
+        + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds()) + '.zip';
       if (!saveBlob(name, blob)) throw new Error('내려받기를 시작하지 못했습니다');
       toast('ZIP 내려받기 시작 · ' + name);
       setZipState('방금 내려받음 · ' + (blob.size / 1048576).toFixed(1) + 'MB');

@@ -85,7 +85,7 @@
 |---|---|---|
 | 쓰기 | 20,000/일 | 16명 × 40분 수업에서 아바타 동기화 포함 대략 3,000~8,000회 |
 | 읽기 | 50,000/일 | 친구 아바타 1건 갱신이 접속 인원수만큼 읽힘 → **한 반 30명 이상이거나 하루 여러 반**이면 읽기가 먼저 소진될 수 있음 |
-| 저장 | 1GB | 작품 1점 ≈ 100~500KB(1200px) → 한 반 30명 1점 ≈ 3~15MB |
+| 저장 | 1GB | 작품 1점 ≈ 100~300KB(1200px) → 한 반 30명 1점 ≈ 3~9MB |
 
 > 한도가 걱정되면 3D 전시관 대신 `📋 목록으로 보기` 로 수업하고, 전시관은 감상 5~10분만 쓰는 것을 권장합니다.
 
@@ -95,7 +95,7 @@
 - 3D 전시관은 `index.src.html` 안의 `Hall` 모듈(Three.js WebGL). 방·액자 32개·아바타·조명은 모두 코드로 생성(외부 3D 모델 파일 없음), 화면 캡처는 `preserveDrawingBuffer` 로 처리
 - 빌드: `python3 build.py` → `vendor/*.js` 를 `index.src.html` 의 `<!--__THREE__-->` 등 자리표시자에 인라인해 `index.html` 생성
 - **Firestore Database만 사용** (Storage 미사용 → 무료 Spark 요금제로 동작)
-- 작품 이미지는 브라우저 `<canvas>`에서 긴 변 1200px까지 원본 화질 유지(원본이 그 이하면 그대로). Firestore 문서 1MB 제한 때문에 PNG가 base64 약 55만 자(≈400KB) 이하면 PNG 그대로, 넘으면 JPEG 품질 0.92로 자동 변환하고, 그래도 75만 자(≈550KB)를 넘으면 화질·크기를 단계적으로 낮춥니다 — 44mm 키링·핀버튼 인쇄용
+- 작품 이미지는 브라우저 `<canvas>`에서 긴 변 1200px까지 원본 화질 유지(원본이 그 이하면 그대로). `firestore.rules` 의 `works.image ≤ 400,000자`(≈300KB)에 맞춰, PNG가 40만 자 이하면 PNG 그대로, 넘으면 JPEG 품질 0.92로 변환하고 그래도 넘으면 화질·크기를 단계적으로 낮춥니다 — 44mm 키링·핀버튼 인쇄용
 - 방 분리: `rooms/{room}` 문서(채팅 잠금·퀴즈·캔바 링크·전시관 제목) + 하위 컬렉션 `messages`, `works`(+`comments` 하위), `reflections`, `galleryPeers`, `sketches`
 - 0교시 손그림은 `index.src.html` 안의 `Sketch`(그림판) · `Stage`(Three.js 무대) 모듈. 손그림은 문서 1건에 `image`(JPEG base64)·`speech`·`num`·`name`·`likedBy` 만 두고, 3D 얼굴은 그 이미지를 구체 앞면 캡에 매핑해 그립니다(외부 3D 모델·Storage 미사용).
 - **입력창 키 가드**: 3D 전시관의 이동 단축키(`W A S D`·방향키·`V`·`Esc`)는 `input`/`textarea`/`select`/`contenteditable`에 커서가 있을 때 동작하지 않는다(`isTypingTarget()`). 그래서 칭찬 댓글 입력창에서는 띄어쓰기·한글 조합이 그대로 들어가고, `Esc`는 입력칸 포커스만 풀며 모달은 닫지 않는다(모달·전시관을 닫으려면 `Esc`를 한 번 더)

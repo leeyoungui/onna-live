@@ -944,7 +944,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var MAX_CHAT = 200, MAX_DESC = 60, MAX_REFL = 80, MAX_SPEECH = 30;
   // 밀양여중 3학년 반별 방 — miryang-1 ~ miryang-7 (2026-12-09 · AI 캐릭터 굿즈)
   //  - 입장 화면·상단에 반 이름 표시 (shortTitle / title)
-  //  - 2교시 도구: ONNA AI 캐릭터 교실 → 프롬프트 메이커 → Google Gemini → 캐릭터 교실 4단계 (캔바·패들렛 없이)
+  //  - 2교시 도구: ONNA AI 캐릭터 교실 → Google Gemini → 캐릭터 교실 4단계 (캔바·패들렛·프롬프트 메이커 없이)
   //  - 3교시 제출: 301_홍길동 형식(반 코드_이름) · 44mm 원형 도안 PNG (filePrefix)
   //  - 3D 전시관 제목·부제 기본값 (hallTitle / hallSub)
   function miryangPreset(n) {
@@ -955,7 +955,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       shortTitle: '밀양여중 3-' + n + '반',
       tools: ['ai-character', 'prompt-maker', 'gemini'],
       hideCanva: true,
-      toolsSub: '① 캐릭터 교실 → ② 프롬프트 메이커 → ③ Gemini → ④ 캐릭터 교실 4단계',
+      // 2교시 도구 카드에서 ONNA 프롬프트 메이커(#cardPrompt)는 숨긴다.
+      //  · 프리셋 분기라 봉명중 등 기본 방·다른 방은 그대로 3장이 보인다.
+      //  · tools 배열은 그대로 두어 링크·다른 경로가 깨지지 않게 한다.
+      hidePromptMaker: true,
+      toolsSub: '① 캐릭터 교실(1·2단계 프롬프트) → ② Gemini(이미지 생성) → ③ 캐릭터 교실(4단계 원형 도안)',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
       hallSub: '2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링',
@@ -979,7 +983,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     'miryang-6': miryangPreset(6),
     'miryang-7': miryangPreset(7),
     // 밀양여중 협력강사 수업 시연 연습 전용 방
-    //  - 1반 설정(2교시 도구 4종·3교시 패들렛·44mm 원형 안내·filePrefix 301)을 그대로 상속
+    //  - 1반 설정(2교시 도구 3장·프롬프트 메이커 숨김·3교시 44mm 원형 안내·filePrefix 301)을 그대로 상속
     //  - 이름만 '협력강사 시연 연습실'로 바꿔 실제 수업 방과 구분
     'miryang-practice': Object.assign({}, miryangPreset(1), {
       title: '밀양여중 협력강사 · 수업 시연 연습실',
@@ -1267,7 +1271,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var map = { cardChar: 'ai-character', cardPrompt: 'prompt-maker', cardGemini: 'gemini' };
     Object.keys(map).forEach(function (id) {
       var el = $(id);
-      if (el) el.classList.toggle('hidden', !presetTool(map[id]));
+      if (!el) return;
+      var hide = !presetTool(map[id]) || (id === 'cardPrompt' && !!PRESET.hidePromptMaker);
+      el.classList.toggle('hidden', hide);
     });
     var n = 0;
     document.querySelectorAll('#page2 .linkcard').forEach(function (a) {
@@ -1276,7 +1282,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var title = $('toolsTitle');
     if (title) title.textContent = n <= 1 ? '오늘 쓸 도구' : '오늘 쓸 도구 ' + n + '가지';
     var sub = $('toolsSub');
-    if (sub) sub.textContent = PRESET.toolsSub || (n <= 1
+    if (sub) sub.textContent = PRESET.toolsSub || (PRESET.hidePromptMaker
+      ? '① 캐릭터 교실(1·2단계 프롬프트) → ② Gemini(이미지 생성) → ③ 캐릭터 교실(4단계 원형 도안)'
+      : n <= 1
       ? '아래 도구 하나만 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.'
       : '순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.');
     var charTx = document.querySelector('#cardChar .tx span');

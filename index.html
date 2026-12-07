@@ -171,6 +171,21 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
   display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#fff;
   background:linear-gradient(135deg,#00c4cc,#7d2ae8);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:2px;
 }
+/* canva ai — 밀양여중 2교시 메인 이미지 생성 카드 (민트·시안 포인트) */
+.linkcard.spot{
+  position:relative;border:2px solid transparent;border-radius:var(--r);
+  background:linear-gradient(135deg,#f2fdfb 0%,#eef7ff 100%) padding-box,
+    linear-gradient(135deg,#00c4cc 0%,#4ab669 55%,#7d2ae8 100%) border-box;
+  box-shadow:0 8px 20px rgba(0,178,190,.16);
+}
+.linkcard.spot .em{background:linear-gradient(135deg,#00c4cc,#4ab669);color:#fff;box-shadow:0 4px 12px rgba(0,150,160,.26)}
+.linkcard.spot .tx strong{color:#0b6570}
+.linkcard.spot .tx span{color:#3f7b84}
+.linkcard.spot .go{color:#00a2b4}
+.linkcard.spot .badge{
+  display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#fff;
+  background:linear-gradient(135deg,#00c4cc,#4ab669);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:2px;
+}
 .canva-hint{
   display:flex;align-items:center;gap:9px;margin-bottom:10px;padding:10px 11px;border-radius:14px;
   background:linear-gradient(135deg,#f6f0ff 0%,#eefaff 100%);border:1px solid #dcc9ff;
@@ -510,6 +525,11 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
         <span class="tx"><strong>ONNA AI 캐릭터 교실</strong><span>1·2단계 프롬프트 · 4단계 원형 굿즈 도안</span></span>
         <span class="go">›</span>
       </a>
+      <a class="linkcard spot hidden" id="cardCanvaAI" href="https://www.canva.com/ai-image-generator/" target="_blank" rel="noopener">
+        <span class="em">🖼️</span>
+        <span class="tx"><strong>Canva AI<span class="badge">추천</span></strong><span>가장 정확한 이미지 생성 · 바로 열기</span></span>
+        <span class="go">›</span>
+      </a>
       <a class="linkcard" id="cardPrompt" href="https://leeyoungui.github.io/onna-prompt/" target="_blank" rel="noopener">
         <span class="em">🪄</span>
         <span class="tx"><strong>ONNA 프롬프트 메이커</strong><span>24가지 굿즈 스타일로 문장 다듬기 (가입 불필요)</span></span>
@@ -527,7 +547,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       </a>
       <div class="class-note hidden" id="toolNote">
         <b>🎯 오늘 만드는 것: 44mm 원형 굿즈 도안 PNG</b>
-        <span>① 캐릭터 교실 1·2단계로 프롬프트 → ② Gemini로 정사각형(1:1) 이미지 → ③ 캐릭터 교실 4단계에서 원형 도안 저장 → ④ 3교시에 올리기</span>
+        <span>① 캐릭터 교실 1·2단계로 프롬프트 → ② Canva AI(또는 Gemini)로 정사각형(1:1) 이미지 → ③ 캐릭터 교실 4단계에서 원형 도안 저장 → ④ 3교시에 올리기</span>
       </div>
     </div>
 
@@ -944,7 +964,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var MAX_CHAT = 200, MAX_DESC = 60, MAX_REFL = 80, MAX_SPEECH = 30;
   // 밀양여중 3학년 반별 방 — miryang-1 ~ miryang-7 (2026-12-09 · AI 캐릭터 굿즈)
   //  - 입장 화면·상단에 반 이름 표시 (shortTitle / title)
-  //  - 2교시 도구: ONNA AI 캐릭터 교실 → Google Gemini → 캐릭터 교실 4단계 (캔바·패들렛·프롬프트 메이커 없이)
+  //  - 2교시 도구: ONNA AI 캐릭터 교실 → Canva AI(이미지 생성·메인) / Google Gemini → 캐릭터 교실 4단계
+  //    (협업 편집방 캔바·패들렛·프롬프트 메이커 없이)
   //  - 3교시 제출: 301_홍길동 형식(반 코드_이름) · 44mm 원형 도안 PNG (filePrefix)
   //  - 3D 전시관 제목·부제 기본값 (hallTitle / hallSub)
   function miryangPreset(n) {
@@ -954,12 +975,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       title: '밀양여중 3-' + n + '반 · AI 캐릭터 굿즈 교실',
       shortTitle: '밀양여중 3-' + n + '반',
       tools: ['ai-character', 'prompt-maker', 'gemini'],
+      // 2교시 이미지 생성 메인 카드 — Canva AI(이미지 생성기 직행) 카드를 보이고 포인트 색상으로 강조
+      canvaAI: true,
+      // 협업 편집방 초대 링크(교사 패널 설정 블록)는 계속 숨김
       hideCanva: true,
       // 2교시 도구 카드에서 ONNA 프롬프트 메이커(#cardPrompt)는 숨긴다.
       //  · 프리셋 분기라 봉명중 등 기본 방·다른 방은 그대로 3장이 보인다.
       //  · tools 배열은 그대로 두어 링크·다른 경로가 깨지지 않게 한다.
       hidePromptMaker: true,
-      toolsSub: '① 캐릭터 교실(1·2단계 프롬프트) → ② Gemini(이미지 생성) → ③ 캐릭터 교실(4단계 원형 도안)',
+      toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
       hallSub: '2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링',
@@ -1275,6 +1299,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var hide = !presetTool(map[id]) || (id === 'cardPrompt' && !!PRESET.hidePromptMaker);
       el.classList.toggle('hidden', hide);
     });
+    // Canva AI 카드 — canvaAI 프리셋(밀양여중 2교시)에서만 보인다. 기본 방 등은 그대로 숨김.
+    var canvaAI = $('cardCanvaAI');
+    if (canvaAI) canvaAI.classList.toggle('hidden', !PRESET.canvaAI);
     var n = 0;
     document.querySelectorAll('#page2 .linkcard').forEach(function (a) {
       if (!a.classList.contains('hidden')) n++;

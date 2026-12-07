@@ -998,6 +998,24 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     //  - 2교시는 ONNA 프롬프트 메이커 하나만 (tools)
     //  - 3D 전시관은 20명 규모(액자 20개) 아담한 전시실 (hallFrames / hall)
     'kyungnam-1123': { adultEntry: true, tools: ['prompt-maker'], hallFrames: 20, photoClass: true, hall: { RW: 23, RD: 17, RH: 5.0 } },
+    // 경남대 로컬크리에이터과 AI 굿즈 특강 (2026-12-07 · 성인/대학생)
+    //  - 번호 없이 이름·닉네임만으로 입장 (adultEntry) · 입장 화면에 방 부제(subtitle)
+    //  - 2교시 도구 3가지: ONNA AI 캐릭터 교실 → Canva AI(메인·추천) / Google Gemini → 캐릭터 교실 4단계
+    //    (협업 편집방 캔바 초대 링크·ONNA 프롬프트 메이커 숨김, 44mm 원형 도안 안내는 표시)
+    //  - 3교시: 반 코드가 없으므로 파일 이름 안내(filePrefix) 없이 패들렛 카드도 숨김(기본값)
+    'kyungnam-1207': {
+      adultEntry: true,
+      title: '경남대 로컬크리에이터과 AI 굿즈 특강',
+      shortTitle: '경남대 AI 굿즈 특강',
+      subtitle: '경남대 로컬크리에이터과 · AI 캐릭터 & 44mm 굿즈',
+      tools: ['ai-character', 'prompt-maker', 'gemini'],
+      canvaAI: true,
+      hideCanva: true,
+      hidePromptMaker: true,
+      showToolNote: true,
+      toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
+      charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안'
+    },
     // 밀양여중 3학년 반별 AI 캐릭터·굿즈 교실 (2026-12-09 · 7개 반)
     'miryang-1': miryangPreset(1),
     'miryang-2': miryangPreset(2),
@@ -1067,15 +1085,25 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // 반별 수업 방: 입장 안내 · 2교시 도안 팁 · 3교시 제출 파일 이름 안내
   if (PRESET.shortTitle) {
     var leadClass = $('entryLead');
-    if (leadClass) leadClass.innerHTML = PRESET.shortTitle + ' 수업 방입니다.<br>번호와 이름만 쓰면 로그인 없이 바로 들어갑니다.';
+    if (leadClass) leadClass.innerHTML = PRESET.shortTitle + ' 수업 방입니다.<br>'
+      + (PRESET.adultEntry ? '이름 또는 닉네임만 쓰면 로그인 없이 바로 들어갑니다.' : '번호와 이름만 쓰면 로그인 없이 바로 들어갑니다.');
+  }
+  // 방 부제(subtitle) — 입장 화면 안내 문구로 보여 준다 (예: 경남대 로컬크리에이터과 · AI 캐릭터 & 44mm 굿즈)
+  if (PRESET.subtitle) {
+    var leadSub = $('entryLead');
+    if (leadSub) leadSub.innerHTML = PRESET.subtitle + '<br>'
+      + (PRESET.adultEntry ? '이름 또는 닉네임만 쓰면 로그인 없이 바로 들어갑니다.' : '번호와 이름만 쓰면 로그인 없이 바로 들어갑니다.');
   }
   if (PRESET.hideCanva) {
     var canvaPanel = $('canvaPanel');
     if (canvaPanel) canvaPanel.classList.add('hidden');
   }
-  if (PRESET.filePrefix) {
+  // 2교시 44mm 원형 도안 안내 박스 — 밀양여중(filePrefix)·경남대 굿즈 특강(showToolNote)에서 표시
+  if (PRESET.filePrefix || PRESET.showToolNote) {
     var toolNote = $('toolNote');
     if (toolNote) toolNote.classList.remove('hidden');
+  }
+  if (PRESET.filePrefix) {
     var submitNote = $('submitNote');
     if (submitNote) {
       submitNote.classList.remove('hidden');
@@ -1979,8 +2007,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   window.addEventListener('error', function (e) {
     window.__onnaErr = (e.message || 'script error') + ' @' + (e.filename || '').slice(-24) + ':' + (e.lineno || 0) + ':' + (e.colno || 0);
   });
-  var HALL_TITLES = { 'bongmyeong-1119': '봉명중 3학년 AI 캐릭터 전시회', 'gwandong-microbit': '관동중 마이크로비트 게임 전시회', 'kyungnam-1123': '경남대 로컬크리에이터과 괌 사진전' };
-  var HALL_SUBS = { 'bongmyeong-1119': '2026.11.19 · AI 캐릭터 시간표 · 잠금화면 굿즈', 'kyungnam-1123': '2026.11.23 · AI 이미지 프롬프트 실습' };
+  var HALL_TITLES = { 'bongmyeong-1119': '봉명중 3학년 AI 캐릭터 전시회', 'gwandong-microbit': '관동중 마이크로비트 게임 전시회', 'kyungnam-1123': '경남대 로컬크리에이터과 괌 사진전', 'kyungnam-1207': '경남대 로컬크리에이터과 AI 굿즈 전시회' };
+  var HALL_SUBS = { 'bongmyeong-1119': '2026.11.19 · AI 캐릭터 시간표 · 잠금화면 굿즈', 'kyungnam-1123': '2026.11.23 · AI 이미지 프롬프트 실습', 'kyungnam-1207': '2026.12.07 · 나만의 AI 캐릭터 44mm 키링 제작' };
   function hallTitleText() { return String(meta.galleryTitle || PRESET.hallTitle || HALL_TITLES[room] || '우리반 작품 전시회').slice(0, 40); }
   function hallSubText() { return String(meta.gallerySub || PRESET.hallSub || HALL_SUBS[room] || ('ONNA LIVE · ' + room)).slice(0, 60); }
 
@@ -4131,7 +4159,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (wd) wd.placeholder = '한 줄 설명 (예: 괌 바다에서 본 노을)';
   }
   var hallDefTitle = PRESET.hallTitle || HALL_TITLES[room];
-  if ((PRESET.hallFrames || PRESET.hallTitle) && hallDefTitle) {
+  // 기본 전시관 제목이 있는 방이면 교사 모드 입력란 예시도 그 방 제목으로 (경남대 굿즈 특강 등)
+  if (hallDefTitle) {
     var hti = $('hallTitleInput');
     if (hti) hti.placeholder = '예: ' + hallDefTitle;
   }

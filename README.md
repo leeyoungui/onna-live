@@ -157,3 +157,4 @@
 | `onna-live-50-upload-1200px-toast-2026-12-06.png` | 3교시 업로드 — 1200×1200 PNG(63KB)로 준비된 미리보기와 안내 문구 |
 | `canva-ai-miryang-practice-2026-12-07-2-tool-tab2.png` | 밀양여중 2교시 — Canva AI 카드(메인 포인트 그라데이션 테두리·`추천` 배지) + 도구 3가지 (375×812) |
 | `canva-ai-bongmyeong-regression-2026-12-07-2-tool-tab2.png` | 기본 방(봉명중) 2교시 회귀 확인 — Canva AI 카드 없이 기존 4장 그대로 (375×812) |
+| `canva-ai-target-check-2026-12-07.png` | `canva.com/ai-image-generator` 연결 확인 — 로그인 없이 프롬프트 입력창까지 보이는 상태 (모바일) |

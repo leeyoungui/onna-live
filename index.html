@@ -132,7 +132,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
 .chatbar{display:flex;gap:7px;align-items:flex-end;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
 .chatbar textarea{
   flex:1;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;
-  font-size:15px;max-height:96px;min-height:42px;background:#fbfaff;outline:none;line-height:1.35;
+  font-size:16px;max-height:96px;min-height:42px;background:#fbfaff;outline:none;line-height:1.35;
 }
 .chatbar textarea:focus{border-color:#b8aaf0;background:#fff}
 .send{
@@ -204,7 +204,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
 .upload .big{font-size:26px;display:block;margin-bottom:4px}
 .upload.hasimg{padding:8px;border-style:solid;background:#fff}
 .upload img{width:100%;max-height:260px;object-fit:contain;border-radius:12px;display:block}
-.field{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;font-size:14.5px;background:#fbfaff;outline:none;resize:none}
+.field{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;font-size:16px;background:#fbfaff;outline:none;resize:none}
 .field:focus{border-color:#b8aaf0;background:#fff}
 .row{display:flex;gap:8px;align-items:center;margin-top:9px}
 .btn{
@@ -507,7 +507,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       <p class="sub" id="toolsSub" style="margin:2px 0 12px">순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.</p>
       <a class="linkcard" id="cardChar" href="https://leeyoungui.github.io/onna-character-classroom/" target="_blank" rel="noopener">
         <span class="em">🧑‍🎤</span>
-        <span class="tx"><strong>ONNA AI 캐릭터 교실</strong><span>1·2단계 — 캐릭터 기획 &amp; 프롬프트 만들기</span></span>
+        <span class="tx"><strong>ONNA AI 캐릭터 교실</strong><span>1·2단계 프롬프트 · 4단계 원형 굿즈 도안</span></span>
         <span class="go">›</span>
       </a>
       <a class="linkcard" id="cardPrompt" href="https://leeyoungui.github.io/onna-prompt/" target="_blank" rel="noopener">
@@ -526,8 +526,8 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
         <span class="go">›</span>
       </a>
       <div class="class-note hidden" id="toolNote">
-        <b>🎯 44mm 원형 도안으로 만들 거예요</b>
-        <span>이미지는 정사각형(1:1)으로 만들고, 얼굴과 글자는 가운데 원 안에 들어오게 배치하세요. 만든 이미지는 3교시에 올립니다.</span>
+        <b>🎯 오늘 만드는 것: 44mm 원형 굿즈 도안 PNG</b>
+        <span>① 캐릭터 교실 1·2단계로 프롬프트 → ② Gemini로 정사각형(1:1) 이미지 → ③ 캐릭터 교실 4단계에서 원형 도안 저장 → ④ 3교시에 올리기</span>
       </div>
     </div>
 
@@ -674,7 +674,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       <button class="mini dark" id="qrBtn">QR 띄우기</button>
     </div>
 
-    <div class="mrow" style="display:block">
+    <div class="mrow" id="canvaPanel" style="display:block">
       <div class="lab" style="margin-bottom:8px">🎨 캔바 초대 링크<small>2·3교시 학생 화면에 이 링크 버튼이 뜹니다 · 비우고 저장하면 숨김</small></div>
       <input class="field" id="canvaInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.canva.com/brand/join?token=...">
       <div class="row">
@@ -944,19 +944,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var MAX_CHAT = 200, MAX_DESC = 60, MAX_REFL = 80, MAX_SPEECH = 30;
   // 밀양여중 3학년 반별 방 — miryang-1 ~ miryang-7 (2026-12-09 · AI 캐릭터 굿즈)
   //  - 입장 화면·상단에 반 이름 표시 (shortTitle / title)
-  //  - 2교시 도구: ONNA 프롬프트 메이커 · 캔바(로그인 안내) · Google Gemini
+  //  - 2교시 도구: ONNA AI 캐릭터 교실 → 프롬프트 메이커 → Google Gemini → 캐릭터 교실 4단계 (캔바·패들렛 없이)
   //  - 3교시 제출: 301_홍길동 형식(반 코드_이름) · 44mm 원형 도안 PNG (filePrefix)
   //  - 3D 전시관 제목·부제 기본값 (hallTitle / hallSub)
   function miryangPreset(n) {
     return {
       classNo: n,
+      grade: 3,
       title: '밀양여중 3-' + n + '반 · AI 캐릭터 굿즈 교실',
       shortTitle: '밀양여중 3-' + n + '반',
       tools: ['ai-character', 'prompt-maker', 'gemini'],
-      canvaUrl: 'https://www.canva.com/',
-      canvaTitle: '캔바(Canva) 굿즈 편집',
-      canvaNote: '구글 계정으로 로그인 → 44mm 원형 도안 편집 (새 탭)',
-      padletUrl: 'https://padlet.com/onnaeduclub/3-s0261e2yw9fp0g4ztqbj',
+      hideCanva: true,
+      toolsSub: '① 캐릭터 교실 → ② 프롬프트 메이커 → ③ Gemini → ④ 캐릭터 교실 4단계',
+      charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
       hallSub: '2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링',
       filePrefix: '30' + n
@@ -1040,6 +1040,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   if (PRESET.shortTitle) {
     var leadClass = $('entryLead');
     if (leadClass) leadClass.innerHTML = PRESET.shortTitle + ' 수업 방입니다.<br>번호와 이름만 쓰면 로그인 없이 바로 들어갑니다.';
+  }
+  if (PRESET.hideCanva) {
+    var canvaPanel = $('canvaPanel');
+    if (canvaPanel) canvaPanel.classList.add('hidden');
   }
   if (PRESET.filePrefix) {
     var toolNote = $('toolNote');
@@ -1214,6 +1218,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   /* ================= 렌더: 캔바 초대 링크 ================= */
   function resolveCanva(d) {
+    if (PRESET.hideCanva) return { url: '', source: 'off' };
     d = d || {};
     if (Object.prototype.hasOwnProperty.call(d, 'canvaUrl')) {
       var v = String(d.canvaUrl == null ? '' : d.canvaUrl).trim();
@@ -1271,9 +1276,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var title = $('toolsTitle');
     if (title) title.textContent = n <= 1 ? '오늘 쓸 도구' : '오늘 쓸 도구 ' + n + '가지';
     var sub = $('toolsSub');
-    if (sub) sub.textContent = n <= 1
+    if (sub) sub.textContent = PRESET.toolsSub || (n <= 1
       ? '아래 도구 하나만 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.'
-      : '순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.';
+      : '순서대로 열면 됩니다. 안 열리면 개인 스마트폰 데이터로 바꿔 보세요.');
+    var charTx = document.querySelector('#cardChar .tx span');
+    if (charTx && PRESET.charNote) charTx.textContent = PRESET.charNote;
   }
 
   /* ================= 렌더: 채팅 ================= */
@@ -1800,8 +1807,23 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   /* ================= 입장 ================= */
+  // 2교시 도구 카드 링크 — 캐릭터 교실에는 지금 방·학년·반·번호·이름을 넘겨 4단계 칸을 자동으로 채운다
+  function updateToolLinks() {
+    var a = $('cardChar');
+    if (a) {
+      var url = 'https://leeyoungui.github.io/onna-character-classroom/?room=' + encodeURIComponent(room);
+      if (PRESET.grade) url += '&g=' + encodeURIComponent(PRESET.grade);
+      if (PRESET.classNo) url += '&c=' + encodeURIComponent(PRESET.classNo);
+      if (profile && profile.num) url += '&n=' + encodeURIComponent(profile.num);
+      if (profile && profile.name) url += '&name=' + encodeURIComponent(profile.name);
+      a.href = url;
+    }
+    var pm = $('cardPrompt');
+    if (pm) pm.href = 'https://leeyoungui.github.io/onna-prompt/?class=1';
+  }
   function applyProfile(p) {
     profile = p;
+    updateToolLinks();
     store('onna_profile_' + room, JSON.stringify(p));
     $('entry').classList.add('hidden');
     renderChat(); renderWorks();

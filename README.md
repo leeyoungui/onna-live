@@ -6,6 +6,7 @@
 - **앱 주소**: https://leeyoungui.github.io/onna-live/
 - **기본 수업 방**: `bongmyeong-1119` (봉명중 3학년 AI 캐릭터 수업, 2026-11-19)
 - **경남대 로컬크리에이터과 방**: https://leeyoungui.github.io/onna-live/?room=kyungnam-1123 (2026-11-23 사진 프롬프트 실습 · QR: `qr_kyungnam-1123.png`)
+- **경남대 굿즈 특강 방**: https://leeyoungui.github.io/onna-live/?room=kyungnam-1207 (2026-12-07 AI 캐릭터 & 44mm 굿즈 · QR: `qr_kyungnam-1207.png`)
 - **밀양여중 3학년 반별 방**: https://leeyoungui.github.io/onna-live/?room=miryang-1 ~ `miryang-7` (2026-12-09 AI 캐릭터·44mm 핀버튼/키링 · 반별 QR: `qr_miryang-1.png` ~ `qr_miryang-7.png`)
 - **손그림 3D 아이스브레이킹 방**: https://leeyoungui.github.io/onna-live/?room=ai-character (QR: `qr_ai-character.png`)
 - 다른 수업은 주소 뒤에 `?room=방이름`만 붙이면 됩니다. 예) `?room=gwandong-microbit`
@@ -28,6 +29,7 @@
 |---|---|
 | `kyungnam-1123` | ① 번호 없이 **이름·닉네임만으로 입장**(성인/대학생) — 번호 칸 숨김, `num`은 빈 값이라 채팅·작품 카드·전시관 명패에 `번`이 붙지 않음 ② 2교시는 **ONNA 프롬프트 메이커 1개만** (제목 `오늘 쓸 도구`) ③ 3D 전시관이 **20명 규모**(액자 20개, 전시실 23×17×5m) ④ 기본 전시관 제목 `경남대 로컬크리에이터과 괌 사진전` / `2026.11.23 · AI 이미지 프롬프트 실습` ⑤ 3교시 문구를 `작품 자랑·투표`로 |
 | `miryang-1` ~ `miryang-7` | ① 입장 화면·상단에 반 이름(`밀양여중 3-N반 · AI 캐릭터 굿즈 교실`) ② 2교시 도구 3가지: **ONNA AI 캐릭터 교실 · Canva AI(이미지 생성·메인, 민트·시안 포인트 강조 + `추천` 배지) · Google Gemini** — `@toolsSub` `① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계`, 협업 편집방 캔바 초대 링크·프롬프트 메이커는 숨김 ③ 3교시 제출 파일 이름을 `301_홍길동` ~ `307_홍길동`(반 코드_이름)으로 안내, 44mm 원형 도안 PNG ④ 3D 전시관 기본 제목 `밀양여중 3-N반 AI 캐릭터 굿즈 전시회` / `2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링` |
+| `kyungnam-1207` | 경남대 로컬크리에이터과 AI 굿즈 특강(2026-12-07, 성인/대학생) ① 번호 없이 **이름·닉네임만으로 입장**(`adultEntry`) — 입장 화면에 방 부제 `경남대 로컬크리에이터과 · AI 캐릭터 & 44mm 굿즈` ② 2교시 도구 3가지: **ONNA AI 캐릭터 교실 · Canva AI(메인·`추천`) · Google Gemini** — 협업 편집방 캔바·프롬프트 메이커 숨김, `🎯 오늘 만드는 것: 44mm 원형 굿즈 도안 PNG` 안내 표시(`showToolNote`) ③ 반 코드가 없어 3교시 파일 이름 안내(`filePrefix`)·패들렛 카드는 숨김 ④ 3D 전시관 기본 제목 `경남대 로컬크리에이터과 AI 굿즈 전시회` / `2026.12.07 · 나만의 AI 캐릭터 44mm 키링 제작` |
 
 > 20명 전시관은 가벽 앞면 6 · 가벽 뒷면 4 · 좌우 벽 6 · 안쪽 벽 4 = 액자 20개이고, 포토존 모자이크도 5×4=20칸으로 맞춰집니다.
 
@@ -158,3 +160,7 @@
 | `canva-ai-miryang-practice-2026-12-07-2-tool-tab2.png` | 밀양여중 2교시 — Canva AI 카드(메인 포인트 그라데이션 테두리·`추천` 배지) + 도구 3가지 (375×812) |
 | `canva-ai-bongmyeong-regression-2026-12-07-2-tool-tab2.png` | 기본 방(봉명중) 2교시 회귀 확인 — Canva AI 카드 없이 기존 4장 그대로 (375×812) |
 | `canva-ai-target-check-2026-12-07.png` | `canva.com/ai-image-generator` 연결 확인 — 로그인 없이 프롬프트 입력창까지 보이는 상태 (모바일) |
+| `kyungnam-1207-entry-375x812-2026-12-07.png` | 경남대 굿즈 특강 방 입장 화면 — 방 부제(`경남대 로컬크리에이터과 · AI 캐릭터 & 44mm 굿즈`)와 번호 칸 없는 이름 입장 (375×812) |
+| `kyungnam-1207-2gyosi-375x812-2026-12-07.png` | 경남대 굿즈 특강 방 2교시 — `ONNA AI 캐릭터 교실` · `Canva AI(추천)` · `Google Gemini` 3장 + 44mm 원형 도안 안내 (375×812) |
+| `kyungnam-1207-3gyosi-375x812-2026-12-07.png` | 경남대 굿즈 특강 방 3교시 — 패들렛 카드 없이 `내 굿즈 자랑하기` 업로드만 (375×812) |
+| `kyungnam-1207-regression-bongmyeong-2gyosi-375x812-2026-12-07.png` | 기본 방(봉명중) 2교시 회귀 확인 — 기존 도구 4장 그대로 (375×812) |

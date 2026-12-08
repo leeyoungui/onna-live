@@ -983,6 +983,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       //  · 프리셋 분기라 봉명중 등 기본 방·다른 방은 그대로 3장이 보인다.
       //  · tools 배열은 그대로 두어 링크·다른 경로가 깨지지 않게 한다.
       hidePromptMaker: true,
+      // 3교시 발표 카드 공유 — 3학년 반별 패들렛(#padletCard).
+      //  · 12-07 시연에서는 잠시 숨겼고, 12-09 수업용으로 다시 켠다.
+      //  · 프리셋에 padletUrl이 있는 방만 카드가 보이므로 다른 방은 영향 없다.
+      padletUrl: 'https://padlet.com/onnaeduclub/3-s0261e2yw9fp0g4ztqbj',
       toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
@@ -4144,6 +4148,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     setStatus(fbErr ? 'err' : 'idle', fbErr ? '연결 오류' : '연결 중');
   }
   if (meta.quizTitle) renderMeta();
+  // 입장 전에도 2교시 '캐릭터 교실' 카드에 지금 방(?room=)·학년·반이 실려 있게 한다
+  updateToolLinks();
   renderCanva();
   renderPadlet();
   // 새 아이스브레이킹 방은 손그림 탭부터 보이게 (다른 방은 기존처럼 1교시)

@@ -2768,10 +2768,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       } catch (e) { peerOn = false; }
     }
     function stopPeers() {
+      var wasOn = peerOn;
       peerOn = false;
       try { if (unsubPeers) unsubPeers(); } catch (e) {}
       unsubPeers = null;
-      if (db && profile && colMeta) {
+      // 동기화를 켠 적이 없으면(hallPeers: false 방 등) 없는 문서를 지우는 쓰기를 하지 않는다
+      if (wasOn && db && profile && colMeta) {
         try { peerCol().doc(profile.uid).delete(); } catch (e) {}
       }
       Object.keys(peers).forEach(function (id) { try { scene.remove(peers[id].a.group); } catch (e) {} });

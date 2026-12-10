@@ -580,7 +580,7 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
     </div>
     <a class="linkcard hidden" id="padletCard" href="#" target="_blank" rel="noopener">
       <span class="em">📌</span>
-      <span class="tx"><strong>우리 반 발표 카드 공유하기 (패들렛)</strong><span>발표 카드 PNG를 3학년 반별 칸에 올려 주세요 (새 탭)</span></span>
+      <span class="tx"><strong>우리 반 발표 카드 공유하기 (패들렛)</strong><span id="padletNote">발표 카드 PNG를 3학년 반별 칸에 올려 주세요 (새 탭)</span></span>
       <span class="go">›</span>
     </a>
     <div class="card">
@@ -957,6 +957,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     appId: "1:161856112318:web:3b3991347a312aa738c0ef",
     measurementId: "G-KWH3T0TZC1"
   };
+  // 두 번째 Firebase 프로젝트(onna-live-2) — 2026-12-17 밀양여중 1·2학년 수업용
+  //  · 무료(Spark) 하루 한도(읽기 5만·쓰기 2만)가 프로젝트마다 따로 잡히므로, 3·4교시에 들어가는
+  //    2학년 7개 반(miryang-2-1 ~ miryang-2-7)만 이 프로젝트를 쓴다.
+  //    (1학년 7개 반과 다른 수업 방은 모두 기존 onna-live 그대로)
+  //  · Firestore 규칙은 onna-live와 같은 v3.1(firestore.rules.v3.1)이 게시되어 있다 — 2026-12-10 확인
+  var firebaseConfig2 = {
+    apiKey: "AIzaSyBs6FDBje1oFQ6t___jdis_BlFmmRLt9S8",
+    authDomain: "onna-live-2.firebaseapp.com",
+    projectId: "onna-live-2",
+    storageBucket: "onna-live-2.firebasestorage.app",
+    messagingSenderId: "50131146887",
+    appId: "1:50131146887:web:099fff090f2ff6d3fb8022",
+    measurementId: "G-R1RWGW1RTZ"
+  };
   var DEFAULT_ROOM = 'bongmyeong-1119';
   var TEACHER_PIN = '1119';
   // 캔바(Canva Edu) 학급 초대 링크 — 기본 방에서 room 문서에 canvaUrl이 없을 때 쓰는 기본값
@@ -992,6 +1006,32 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
       hallSub: '2026.12.09 · AI 캐릭터 · 44mm 핀버튼·키링',
       filePrefix: '30' + n
+    };
+  }
+  // 밀양여중 1·2학년 반별 방 — miryang-1-1 ~ 1-7, miryang-2-1 ~ 2-7 (2026-12-17 · AI 캐릭터 굿즈)
+  //  - 3학년 miryangPreset 과 같은 수업 환경(2교시 도구 3장 · Canva AI · 패들렛 · 44mm 원형 도안 안내)을
+  //    그대로 쓰고, 학년·반 이름과 filePrefix(101~107 · 201~207)만 바꾼다.
+  //    2026-12-10 사용자: "어제와 같은 환경이어야 함께 가는 협력강사님들도 편하실거 같아"
+  //    → hallPeers: false 같은 차이는 넣지 않는다(전시관 아바타 동기화 기본값 그대로).
+  //  - 2학년 7개 반은 방 이름으로 두 번째 프로젝트(firebaseConfig2)에 붙는다.
+  function miryang12Preset(g, n) {
+    return {
+      classNo: n,
+      grade: g,
+      title: '밀양여중 ' + g + '-' + n + '반 · AI 캐릭터 굿즈 교실',
+      shortTitle: '밀양여중 ' + g + '-' + n + '반',
+      tools: ['ai-character', 'prompt-maker', 'gemini'],
+      canvaAI: true,
+      hideCanva: true,
+      hidePromptMaker: true,
+      // 3교시 발표 카드 공유 — 1·2학년 슬라이드 5쪽과 같은 패들렛(전 반 공통 1개)
+      padletUrl: 'https://padlet.com/onnaeduclub/3-s0261e2yw9fp0g4ztqbj',
+      padletNote: '발표 카드 PNG를 우리 반 칸에 올려 주세요 (새 탭)',
+      toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
+      charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
+      hallTitle: '밀양여중 ' + g + '-' + n + '반 AI 캐릭터 굿즈 전시회',
+      hallSub: '2026.12.17 · AI 캐릭터 · 44mm 핀버튼·키링',
+      filePrefix: String(g) + '0' + n
     };
   }
   // 방 프리셋 — 특정 수업 방에만 적용되는 맞춤 설정.
@@ -1038,6 +1078,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       hallSub: '협력강사 수업 시연 연습 · 44mm 핀버튼·키링'
     })
   };
+  // 밀양여중 1·2학년 14개 반 등록 (2026-12-17)
+  //  · miryang-1-1 ~ miryang-1-7 (1학년) → onna-live
+  //  · miryang-2-1 ~ miryang-2-7 (2학년) → onna-live-2
+  for (var mg = 1; mg <= 2; mg++) {
+    for (var mc = 1; mc <= 7; mc++) ROOM_PRESETS['miryang-' + mg + '-' + mc] = miryang12Preset(mg, mc);
+  }
 
   /* ================= util ================= */
   function $(id) { return document.getElementById(id); }
@@ -1071,11 +1117,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var roomRaw = (qs.get('room') || '').trim().toLowerCase();
   var room = roomRaw.replace(/[^a-z0-9_-]/g, '').slice(0, 40) || DEFAULT_ROOM;
   var PRESET = ROOM_PRESETS[room] || {};
+  // 어느 Firestore 프로젝트에 붙을지 — 방 이름으로 고른다(프리셋이 아니라 방 코드 기준이라
+  // QR·주소·강사용 링크 어느 경로로 들어와도 같은 DB를 쓴다). 2학년 7개 반만 두 번째 프로젝트.
+  var roomDbSecond = room.indexOf('miryang-2-') === 0;
+  var activeFirebaseConfig = roomDbSecond ? firebaseConfig2 : firebaseConfig;
   function presetTool(id) { return !PRESET.tools || PRESET.tools.indexOf(id) >= 0; }
   var pageUrl = location.origin + location.pathname + '?room=' + encodeURIComponent(room);
   $('entryRoom').textContent = PRESET.shortTitle || room;
   $('headRoom').textContent = PRESET.title || ('ONNA LIVE · ' + room);
-  $('tpRoom').textContent = '방 코드: ' + room;
+  $('tpRoom').textContent = '방 코드: ' + room + (roomDbSecond ? ' · DB: onna-live-2' : '');
   if (PRESET.title) { try { document.title = PRESET.title + ' · 온나 라이브 교실'; } catch (e) {} }
 
   // 성인(대학생·교사) 수업 방: 번호 없이 이름·닉네임만으로 입장
@@ -1115,7 +1165,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       // class-note 의 span 은 block 이라 줄마다 span 으로 나눈다 (안에 <b> 를 쓰면 줄이 갈라진다)
       if (submitBody) submitBody.innerHTML =
         '<span>파일 이름은 <code>' + PRESET.filePrefix + '_홍길동</code> 처럼 반 코드_이름으로 저장해 올려 주세요.'
-        + ' (3학년 ' + PRESET.classNo + '반 → ' + PRESET.filePrefix + ')</span>'
+        + ' (' + (PRESET.grade || 3) + '학년 ' + PRESET.classNo + '반 → ' + PRESET.filePrefix + ')</span>'
         + '<span>44mm 핀버튼·키링에 함께 쓰는 원형 도안 PNG로 저장합니다.</span>';
     }
   }
@@ -1190,7 +1240,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         handleDbError({ code: 'sdk-missing', message: 'Firebase SDK를 불러오지 못했습니다.' });
         return false;
       }
-      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(activeFirebaseConfig);
       db = firebase.firestore();
       try { db.enablePersistence({ synchronizeTabs: true }).catch(function () {}); } catch (e) {}
       colMeta = db.collection('rooms').doc(room);
@@ -1305,6 +1355,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var on = /^https?:\/\/\S+/i.test(url);
     card.classList.toggle('hidden', !on);
     if (on) card.href = url; else card.removeAttribute('href');
+    // 안내 문구 — 방 프리셋이 따로 주면 그 문구로(예: 1·2학년 '우리 반 칸')
+    var note = $('padletNote');
+    if (note && PRESET.padletNote) note.textContent = PRESET.padletNote;
   }
   function canvaOn() { return /^https?:\/\/\S+/i.test(canva.url || ''); }
   function renderCanva() {

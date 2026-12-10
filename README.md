@@ -174,6 +174,7 @@
 | `canva-ai-bongmyeong-regression-2026-12-07-2-tool-tab2.png` | 기본 방(봉명중) 2교시 회귀 확인 — Canva AI 카드 없이 기존 4장 그대로 (375×812) |
 | `canva-ai-target-check-2026-12-07.png` | `canva.com/ai-image-generator` 연결 확인 — 로그인 없이 프롬프트 입력창까지 보이는 상태 (모바일) |
 | `kyungnam-1207-entry-375x812-2026-12-07.png` | 경남대 굿즈 특강 방 입장 화면 — 방 부제(`경남대 로컬크리에이터과 · AI 캐릭터 & 44mm 굿즈`)와 번호 칸 없는 이름 입장 (375×812) |
+| `onna-live-51-miryang-2-1-hall-onna-live-2-2026-12-10.png` | `?room=miryang-2-1`(2학년 1반 · `onna-live-2` 프로젝트) 실제 접속 — 입장 후 올린 작품이 전시관 액자에 걸리고 입구 배너가 `밀양여중 2-1반 AI 캐릭터 굿즈 전시회` / `2026.12.17 · AI 캐릭터 · 44mm 핀버튼·키링` |
 | `kyungnam-1207-2gyosi-375x812-2026-12-07.png` | 경남대 굿즈 특강 방 2교시 — `ONNA AI 캐릭터 교실` · `Canva AI(추천)` · `Google Gemini` 3장 + 44mm 원형 도안 안내 (375×812) |
 | `kyungnam-1207-3gyosi-375x812-2026-12-07.png` | 경남대 굿즈 특강 방 3교시 — 패들렛 카드 없이 `내 굿즈 자랑하기` 업로드만 (375×812) |
 | `kyungnam-1207-regression-bongmyeong-2gyosi-375x812-2026-12-07.png` | 기본 방(봉명중) 2교시 회귀 확인 — 기존 도구 4장 그대로 (375×812) |

@@ -1046,8 +1046,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   //  - 밀양여중 1·2학년(miryang12Preset)과 같은 수업 환경(2교시 도구 3장 · Canva AI · 44mm 원형 도안 안내)을
   //    그대로 쓰고, 학교·반 이름과 filePrefix(101~107)·수업 날짜만 바꾼다.
   //  - 7개 반이 12/14~18에 하루 1~3반씩 흩어져 있어 기본 onna-live 프로젝트 하나로 충분하다(방 이름 분기 없음).
-  //  - 3교시 패들렛 카드는 넣지 않는다. 밀양여중 공용 보드로 학생이 올리면 다른 학교 보드에 섞이므로,
-  //    동진여중용 보드가 정해지면 padletUrl 한 줄만 더한다.
+  //  - 3교시 발표 카드 공유 — 동진여중 전용 패들렛 보드(2026-12-11 사용자 확정).
+  //    밀양여중 공용 보드와 분리해 다른 학교 작품이 섞이지 않게 한다.
   //  - 동진여중 굿즈는 반별 우수작 10점만 44mm 원형 거울 키링으로 제작한다(2026-12-10 견적).
   function dongjinPreset(n, dateText) {
     return {
@@ -1061,6 +1061,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       canvaStudent: true,
       hideCanva: true,
       hidePromptMaker: true,
+      // 3교시 발표 카드 공유 — 동진여중 1학년 공용 보드(반별 칸)
+      padletUrl: 'https://padlet.com/onnaeduclub/1-s026a2w4pceimwewfgve',
+      padletNote: '발표 카드 PNG를 우리 반 칸에 올려 주세요 (새 탭)',
       toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       goodsNote: '반별 우수작은 44mm 원형 거울 키링으로 만들어요. 원형 도안 PNG로 저장합니다.',

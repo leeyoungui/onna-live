@@ -527,7 +527,12 @@ main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-i
       </a>
       <a class="linkcard spot hidden" id="cardCanvaAI" href="https://www.canva.com/ai-image-generator/" target="_blank" rel="noopener">
         <span class="em">🖼️</span>
-        <span class="tx"><strong>Canva AI<span class="badge">추천</span></strong><span>가장 정확한 이미지 생성 · 바로 열기</span></span>
+        <span class="tx"><strong>Canva AI (내 계정)<span class="badge">추천</span></strong><span>내 계정으로 바로 이미지 생성 · 열기</span></span>
+        <span class="go">›</span>
+      </a>
+      <a class="linkcard canva hidden" id="cardCanvaStudent" href="https://www.canva.com/abc" target="_blank" rel="noopener">
+        <span class="em">🎓</span>
+        <span class="tx"><strong>Canva 학생 계정<span class="badge">공용</span></strong><span>선생님이 나눠준 학생 아이디로 로그인 (canva.com/abc)</span></span>
         <span class="go">›</span>
       </a>
       <a class="linkcard" id="cardPrompt" href="https://leeyoungui.github.io/onna-prompt/" target="_blank" rel="noopener">
@@ -991,6 +996,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       tools: ['ai-character', 'prompt-maker', 'gemini'],
       // 2교시 이미지 생성 메인 카드 — Canva AI(이미지 생성기 직행) 카드를 보이고 포인트 색상으로 강조
       canvaAI: true,
+      // 선생님이 나눠준 공용 학생 계정으로 들어가는 Canva 학생 계정 카드(canva.com/abc)
+      canvaStudent: true,
       // 협업 편집방 초대 링크(교사 패널 설정 블록)는 계속 숨김
       hideCanva: true,
       // 2교시 도구 카드에서 ONNA 프롬프트 메이커(#cardPrompt)는 숨긴다.
@@ -1022,6 +1029,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       shortTitle: '밀양여중 ' + g + '-' + n + '반',
       tools: ['ai-character', 'prompt-maker', 'gemini'],
       canvaAI: true,
+      canvaStudent: true,
       hideCanva: true,
       hidePromptMaker: true,
       // 3교시 발표 카드 공유 — 1·2학년 슬라이드 5쪽과 같은 패들렛(전 반 공통 1개)
@@ -1050,6 +1058,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       subtitle: '동진여중 1학년 · AI 캐릭터 & 44mm 거울 키링',
       tools: ['ai-character', 'prompt-maker', 'gemini'],
       canvaAI: true,
+      canvaStudent: true,
       hideCanva: true,
       hidePromptMaker: true,
       toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
@@ -1430,6 +1439,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     // Canva AI 카드 — canvaAI 프리셋(밀양여중 2교시)에서만 보인다. 기본 방 등은 그대로 숨김.
     var canvaAI = $('cardCanvaAI');
     if (canvaAI) canvaAI.classList.toggle('hidden', !PRESET.canvaAI);
+    var canvaStudent = $('cardCanvaStudent');
+    if (canvaStudent) canvaStudent.classList.toggle('hidden', !PRESET.canvaStudent);
     var n = 0;
     document.querySelectorAll('#page2 .linkcard').forEach(function (a) {
       if (!a.classList.contains('hidden')) n++;

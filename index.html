@@ -1004,10 +1004,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       //  · 프리셋 분기라 봉명중 등 기본 방·다른 방은 그대로 3장이 보인다.
       //  · tools 배열은 그대로 두어 링크·다른 경로가 깨지지 않게 한다.
       hidePromptMaker: true,
-      // 3교시 발표 카드 공유 — 3학년 반별 패들렛(#padletCard).
-      //  · 12-07 시연에서는 잠시 숨겼고, 12-09 수업용으로 다시 켠다.
-      //  · 프리셋에 padletUrl이 있는 방만 카드가 보이므로 다른 방은 영향 없다.
-      padletUrl: 'https://padlet.com/onnaeduclub/3-s0261e2yw9fp0g4ztqbj',
+      // 3교시 발표 카드 공유(패들렛) 카드는 넣지 않는다 — 2026-12-12 사용자 요청.
+      //  · 발표 카드는 이미 패들렛에 다 올렸고, 이 방의 3교시는 굿즈 작품(PNG) 업로드만 한다.
+      //  · `📌 제출 파일 이름 · 44mm 원형 도안 PNG` 안내 바로 아래에 패들렛 카드가 같이 보이면
+      //    학생들이 발표 카드와 굿즈 도안을 헷갈리므로 동진여중·밀양여중 방 모두 숨긴다.
       toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       hallTitle: '밀양여중 3-' + n + '반 AI 캐릭터 굿즈 전시회',
@@ -1016,7 +1016,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     };
   }
   // 밀양여중 1·2학년 반별 방 — miryang-1-1 ~ 1-7, miryang-2-1 ~ 2-7 (2026-12-17 · AI 캐릭터 굿즈)
-  //  - 3학년 miryangPreset 과 같은 수업 환경(2교시 도구 3장 · Canva AI · 패들렛 · 44mm 원형 도안 안내)을
+  //  - 3학년 miryangPreset 과 같은 수업 환경(2교시 도구 3장 · Canva AI · 44mm 원형 도안 안내)을
   //    그대로 쓰고, 학년·반 이름과 filePrefix(101~107 · 201~207)만 바꾼다.
   //    2026-12-10 사용자: "어제와 같은 환경이어야 함께 가는 협력강사님들도 편하실거 같아"
   //    → hallPeers: false 같은 차이는 넣지 않는다(전시관 아바타 동기화 기본값 그대로).
@@ -1032,9 +1032,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       canvaStudent: true,
       hideCanva: true,
       hidePromptMaker: true,
-      // 3교시 발표 카드 공유 — 1·2학년 슬라이드 5쪽과 같은 패들렛(전 반 공통 1개)
-      padletUrl: 'https://padlet.com/onnaeduclub/3-s0261e2yw9fp0g4ztqbj',
-      padletNote: '발표 카드 PNG를 우리 반 칸에 올려 주세요 (새 탭)',
+      // 3교시 발표 카드 공유(패들렛) 카드는 넣지 않는다 — 2026-12-12 사용자 요청(위 miryangPreset 주석과 같은 이유).
+      //  · 발표 카드 공유는 슬라이드 5쪽 QR로 하고, 이 방의 3교시는 굿즈 작품 PNG 업로드만.
       toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       hallTitle: '밀양여중 ' + g + '-' + n + '반 AI 캐릭터 굿즈 전시회',
@@ -1046,8 +1045,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   //  - 밀양여중 1·2학년(miryang12Preset)과 같은 수업 환경(2교시 도구 3장 · Canva AI · 44mm 원형 도안 안내)을
   //    그대로 쓰고, 학교·반 이름과 filePrefix(101~107)·수업 날짜만 바꾼다.
   //  - 7개 반이 12/14~18에 하루 1~3반씩 흩어져 있어 기본 onna-live 프로젝트 하나로 충분하다(방 이름 분기 없음).
-  //  - 3교시 발표 카드 공유 — 동진여중 전용 패들렛 보드(2026-12-11 사용자 확정).
-  //    밀양여중 공용 보드와 분리해 다른 학교 작품이 섞이지 않게 한다.
+  //  - 3교시 발표 카드 공유(패들렛) 카드는 넣지 않는다 — 2026-12-12 사용자 요청.
+  //    발표 카드는 슬라이드 5쪽 QR(동진여중 전용 보드 1-s026a2w4pceimwewfgve)로 올리고,
+  //    이 방의 3교시는 굿즈 작품 PNG 업로드만 한다(`📌 제출 파일 이름` 안내 바로 아래).
   //  - 동진여중 굿즈는 반별 우수작 10점만 44mm 원형 거울 키링으로 제작한다(2026-12-10 견적).
   function dongjinPreset(n, dateText) {
     return {
@@ -1061,9 +1061,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       canvaStudent: true,
       hideCanva: true,
       hidePromptMaker: true,
-      // 3교시 발표 카드 공유 — 동진여중 1학년 공용 보드(반별 칸)
-      padletUrl: 'https://padlet.com/onnaeduclub/1-s026a2w4pceimwewfgve',
-      padletNote: '발표 카드 PNG를 우리 반 칸에 올려 주세요 (새 탭)',
+      // 3교시 발표 카드 공유(패들렛) 카드는 넣지 않는다 — 2026-12-12 사용자 요청.
       toolsSub: '① 캐릭터 교실(1·2단계) → ② Canva AI / Gemini → ③ 캐릭터 교실 4단계',
       charNote: '1·2단계 프롬프트 · 4단계 원형 굿즈 도안',
       goodsNote: '반별 우수작은 44mm 원형 거울 키링으로 만들어요. 원형 도안 PNG로 저장합니다.',
@@ -1393,7 +1391,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (room === DEFAULT_ROOM && DEFAULT_CANVA_URL) return { url: DEFAULT_CANVA_URL, source: 'default' };
     return { url: '', source: 'off' };
   }
-  /* ================= 렌더: 패들렛 공유 링크 (방 프리셋에 padletUrl이 있을 때만) ================= */
+  /* ================= 렌더: 패들렛 공유 링크 (방 프리셋에 padletUrl이 있을 때만) =================
+     · 2026-12-12 부로 어느 방 프리셋도 padletUrl을 쓰지 않는다(동진·밀양 1학년 모두 3교시 굿즈 업로드만).
+       카드를 다시 쓰는 방이 생기면 프리셋에 padletUrl만 넣으면 되고, 그 전에는 늘 hidden이다. */
   function renderPadlet() {
     var card = $('padletCard');
     if (!card) return;
